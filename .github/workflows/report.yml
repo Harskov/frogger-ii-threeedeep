@@ -3,7 +3,7 @@ name: Progress report
 # Validates the committed progress reports (progress/report.json, and progress/<VERSION>/report.json for a further release;
 # the objdiff report shape) on every push to main. The reports are written by the maintainer's pipeline from its match
 # records; nothing from the game is needed here.
-# No report yet: once one is written, it is uploaded as the artifact <VERSION>_report for ByteMatch.
+# Each report is uploaded as the artifact <VERSION>_report, which ByteMatch (https://bytematch.dev) reads.
 on:
   push:
     branches: [main]
@@ -31,3 +31,11 @@ jobs:
               m = r["measures"]
               print(f"{p}: {m.get('matched_functions', 0)}/{m.get('total_functions', 0)} functions, {m.get('matched_code_percent', 0)} % code")
           EOF
+      - name: Upload the cart report for ByteMatch
+        if: hashFiles('progress/report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: cart_report
+          path: progress/report.json
+          if-no-files-found: error
+          retention-days: 90

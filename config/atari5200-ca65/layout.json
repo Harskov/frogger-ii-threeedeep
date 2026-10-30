@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "original": "Frogger II - Threeedeep! (USA).a52",
+  "base": 24576,
+  "size": 16384,
+  "assembler": "a52asm-1",
+  "note": "the image's regions in address order (inventory.py); the build composes them, and a rename rewrites the names (the pack's renamed hook)",
+  "regions": [
+    {
+      "kind": "code",
+      "unit": "code_6000",
+      "file": "src/code_6000.s",
+      "start": 24576,
+      "end": 28649,
+      "functions": [
+        {
+          "name": "func_6000",
+          "addr": 24576,
+          "size": 134
+        },
+        {
+          "name": "func_6086",
+          "addr": 24710,
+          "size": 47
+        },
+        {
+          "name": "func_60B5",
+          "addr": 24757,
+          "size": 756
+        },
+        {
+          "name": "func_63A9",
+          "addr": 25513,
+          "size": 3039
+        },
+        {
+          "name": "func_6F88",
+          "addr": 28552,
+          "size": 97
+        }
+      ]
+    },
+    {
+      "kind": "data",
+      "name": "D_6FE9",
+      "start": 28649,
+      "end": 32768,
+      "block": "bytes",
+      "file": "src/data/D_6FE9.s"
+    },
+    {
+      "kind": "data",
+      "name": "D_8000",
+      "start": 32768,
+      "end": 32792,
+      "block": "pointers",
+      "file": "src/data/D_8000.s"
+    },
+    {
+      "kind": "code",
+      "unit": "code_8018",
+      "file": "src/code_8018.s",
+      "start": 32792,
+      "end": 34904,
+      "functions": [
+        {
+          "name": "func_8018",
+          "addr": 32792,
+          "size": 80
+        },
+        {
+          "name": "func_8068",
+          "addr": 32872,
+          "size": 34
+        },
+        {
+          "name": "func_808A",
+          "addr": 32906,
+          "size": 27
+        },
+        {
+          "name": "func_80A5",
+          "addr": 32933,
+          "size": 45
+        },
+        {
+          "name": "func_80D2",
+          "addr": 32978,
+          "size": 41
+        },
+        {
+          "name": "func_80FB",
+          "addr": 33019,
+          "size": 40
+        },
+        {
+          "name": "func_8123",
+          "addr": 33059,
+          "size": 133
+        },
+        {
+          "name": "func_81A8",
+          "addr": 33192,
+          "size": 9
+        },
+        {
+          "name": "func_81B1",
+          "addr": 33201,
+          "size": 58
+        },
+        {
+          "name": "func_81EB",
+          "addr": 33259,
+          "size": 19
+        },
+        {
+          "name": "func_81FE",
+          "addr": 33278,
+          "size": 17
+        },
+        {
+          "name": "func_820F",
+          "addr": 33295,
+          "size": 23
+        },
+        {
+          "name": "func_8226",
+          "addr": 33318,
+          "size": 38
+        },
+        {
+          "name": "func_824C",
+          "addr": 33356,
+          "size": 60
+        },
+        {
+          "name": "func_8288",
+          "addr": 33416,
+          "size": 50
+        },
+        {
+          "name": "func_82BA",
+          "addr": 33466,
+          "size": 6
+        },
+        {
+          "name": "func_82C0",
+          "addr": 33472,
+          "size": 34
+        },
+        {
+          "name": "func_82E2",
+          "addr": 33506,
+          "size": 20
+        },
+        {
+          "name": "func_82F6",
+          "addr": 33526,
+          "size": 12
+        },
+        {
+          "name": "func_8302",
+          "addr": 33538,
+          "size": 166
+        },
+        {
+          "name": "func_83A8",
+          "addr": 33704,
+          "size": 80
+        },
+        {
+          "name": "func_83F8",
+          "addr": 33784,
+          "size": 51
+        },
+        {
+          "name": "func_842B",
+          "addr": 33835,
+          "size": 47
+        },
+        {
+          "name": "func_845A",
+          "addr": 33882,
+          "size": 37
+        },
+        {
+          "name": "func_847F",
+          "addr": 33919,
+          "size": 45
+        },
+        {
+          "name": "func_84AC",
+          "addr": 33964,
+          "size": 145
+        },
+        {
+          "name": "func_853D",
+          "addr": 34109,
+          "size": 80
+        },
+        {
+          "name": "func_858D",
+          "addr": 34189,
+          "size": 83
+        },
+        {
+          "name": "func_85E0",
+          "addr": 34272,
+          "size": 24
+        },
+        {
+          "name": "func_85F8",
+          "addr": 34296,
+          "size": 21
+        },
+        {
+          "name": "func_860D",
+          "addr": 34317,
+          "size": 21
+        },
+        {
+          "name": "func_8622",
+          "addr": 34338,
+          "size": 21
+        },
+        {
+          "name": "func_8637",
+          "addr": 34359,
+          "size": 40
+        },
+        {
+          "name": "func_865F",
+          "addr": 34399,
+          "size": 15
+        },
+        {
+          "name": "func_866E",
+          "addr": 34414,
+          "size": 59
+        },
+        {
+          "name": "func_86A9",
+          "addr": 34473,
+          "size": 13
+        },
+        {
+          "name": "func_86B6",
+          "addr": 34486,
+          "size": 1
+        },
+        {
+          "name": "func_86B7",
+          "addr": 34487,
+          "size": 51
+        },
+        {
+          "name": "func_86EA",
+          "addr": 34538,
+          "size": 18
+        },
+        {
+          "name": "func_86FC",
+          "addr": 34556,
+          "size": 32
+        },
+        {
+          "name": "func_871C",
+          "addr": 34588,
+          "size": 62
+        },
+        {
+          "name": "func_875A",
+          "addr": 34650,
+          "size": 32
+        },
+        {
+          "name": "func_877A",
+          "addr": 34682,
+          "size": 23
+        },
+        {
+          "name": "func_8791",
+          "addr": 34705,
+          "size": 71
+        },
+        {
+          "name": "func_87D8",
+          "addr": 34776,
+          "size": 93
+        },
+        {
+          "name": "func_8835",
+          "addr": 34869,
+          "size": 15
+        },
+        {
+          "name": "func_8844",
+          "addr": 34884,
+          "size": 20
+        }
+      ]
+    },
+    {
+      "kind": "data",
+      "name": "D_8858",
+      "start": 34904,
+      "end": 36147,
+      "block": "bytes",
+      "file": "src/data/D_8858.s"
+    },
+    {
+      "kind": "code",
+      "unit": "code_8D33",
+      "file": "src/code_8D33.s",
+      "start": 36147,
+      "end": 36631,
+      "functions": [
+        {
+          "name": "func_8D33",
+          "addr": 36147,
+          "size": 187
+        },
+        {
+          "name": "func_8DEE",
+          "addr": 36334,
+          "size": 172
+        },
+        {
+          "name": "func_8E9A",
+          "addr": 36506,
+          "size": 125
+        }
+      ]
+    },
+    {
+      "kind": "data",
+      "name": "D_8F17",
+      "start": 36631,
+      "end": 40957,
+      "block": "bytes",
+      "file": "src/data/D_8F17.s"
+    },
+    {
+      "kind": "data",
+      "name": "D_9FFD",
+      "start": 40957,
+      "end": 40960,
+      "block": "header",
+      "file": "src/data/D_9FFD.s"
+    }
+  ]
+}

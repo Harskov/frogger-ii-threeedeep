@@ -1,6 +1,8 @@
 # Frogger II Threeedeep
 
 [![Audit](https://github.com/Harskov/frogger-ii-threeedeep/actions/workflows/audit.yml/badge.svg)](https://github.com/Harskov/frogger-ii-threeedeep/actions/workflows/audit.yml)
+[![Code](https://bytematch.dev/Harskov/frogger-ii-threeedeep.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/Harskov/frogger-ii-threeedeep)
+[![Functions](https://bytematch.dev/Harskov/frogger-ii-threeedeep.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/Harskov/frogger-ii-threeedeep)
 
 A decompilation of Frogger II Threeedeep (Atari 5200). It builds the following file:
 
@@ -23,21 +25,23 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 
 ## Progress
 
-**0 of 0 game functions are matched** (0 of 0 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 0 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**0 of 55 game functions are matched** (0 of 6,669 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 0 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
 | M1 Contributable | current | public-build.json ok=None; matched outside their unit: 0 |
-| M2 Identified | later | name pass closed: False; unlabelled game functions: 0; review pending: 0 |
+| M2 Identified | later | name pass closed: False; unlabelled game functions: 55; review pending: 0 |
 | M3 Platform boundary | later | 0/0 platform functions matched (no function carries the label; the labels are not all written yet); PLATFORM.md missing |
 | M4 Core | later | 0/0 core functions matched (no function carries the label; the labels are not all written yet); FORMATS.md missing |
 | M5 Gameplay | later | 0/0 gameplay functions matched (no function carries the label; the labels are not all written yet) |
-| M6 Complete | later | 0/0 game functions matched; check ok=None |
+| M6 Complete | later | 0/55 game functions matched; check ok=True |
 | M7 Documented | later | docs.py check ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
 | M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: no name pass closed; named types with two layouts: 0 |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
+
+The same reports are tracked on [ByteMatch](https://bytematch.dev/Harskov/frogger-ii-threeedeep): the report workflow uploads it on every push (`cart_report`).
 
 ## How the source was made, and the AI disclosure
 
