@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "note": "addresses the trace cannot reach, each with the evidence that makes it code (inventory.py --add-entry)",
+  "entries": [
+    {
+      "addr": "0x8F17",
+      "why": "func_6000 copies 12 bytes (ldx #$0B; lda $8F3E,x; sta VIMIRQ,x; dex; bpl: x = 11..0) from $8F3E to $0200-$020B; the word at $8F46 ($8F17) lands in VKYBDI $0208; it decodes as a keyboard handler ending in pla; rti",
+      "at": "2026-10-30T07:40:55Z",
+      "vector": "VKYBDI"
+    }
+  ]
+}

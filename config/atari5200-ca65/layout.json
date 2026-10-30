@@ -313,7 +313,7 @@
       "unit": "code_8D33",
       "file": "src/code_8D33.s",
       "start": 36147,
-      "end": 36631,
+      "end": 36650,
       "functions": [
         {
           "name": "func_8D33",
@@ -329,16 +329,21 @@
           "name": "func_8E9A",
           "addr": 36506,
           "size": 125
+        },
+        {
+          "name": "func_8F17",
+          "addr": 36631,
+          "size": 19
         }
       ]
     },
     {
       "kind": "data",
-      "name": "D_8F17",
-      "start": 36631,
+      "name": "D_8F2A",
+      "start": 36650,
       "end": 40957,
       "block": "bytes",
-      "file": "src/data/D_8F17.s"
+      "file": "src/data/D_8F2A.s"
     },
     {
       "kind": "data",

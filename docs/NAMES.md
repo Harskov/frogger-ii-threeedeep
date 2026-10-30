@@ -11,8 +11,8 @@ Classes of evidence:
 
 | Named with checked evidence | Count |
 |---|---|
-| Game functions | 0 of 55 (55 placeholders, 0 awaiting evidence) |
-| Functions, library included | 0 of 55 (55 placeholders, 0 awaiting evidence) |
+| Game functions | 0 of 56 (56 placeholders, 0 awaiting evidence) |
+| Functions, library included | 0 of 56 (56 placeholders, 0 awaiting evidence) |
 
 ## Functions
 

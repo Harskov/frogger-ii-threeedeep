@@ -64,5 +64,6 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $8D33 | func_8D33 | function | 187 | src/code_8D33.s |
 | $8DEE | func_8DEE | function | 172 | src/code_8D33.s |
 | $8E9A | func_8E9A | function | 125 | src/code_8D33.s |
-| $8F17 | D_8F17 | data (bytes) | 4326 | — |
+| $8F17 | func_8F17 | function | 19 | src/code_8D33.s |
+| $8F2A | D_8F2A | data (bytes) | 4307 | — |
 | $9FFD | D_9FFD | data (header) | 3 | — |

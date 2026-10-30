@@ -56,6 +56,7 @@ emulator provides these.
 | AUDF4 | $E806 | 0 | 1 | 1 |
 | AUDC4 | $E807 | 0 | 4 | 2 |
 | AUDCTL | $E808 | 0 | 1 | 1 |
+| KBCODE | $E809 | 1 | 0 | 1 |
 | RANDOM | $E80A | 12 | 0 | 7 |
 | IRQEN | $E80E | 0 | 1 | 1 |
 | SKCTL | $E80F | 0 | 1 | 1 |
@@ -72,3 +73,4 @@ emulator provides these.
 |---|---|
 | VVBLKD | func_63A9 |
 | VDSLST | func_8D33 |
+| VKYBDI | func_8F17 |
