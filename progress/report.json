@@ -1,17 +1,43 @@
 {
  "categories": [
   {
-   "id": "unlabelled",
+   "id": "audio",
    "measures": {
     "fuzzy_match_percent": 0.0,
     "matched_code": 0,
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 6688,
-    "total_functions": 56
+    "total_code": 216,
+    "total_functions": 2
    },
-   "name": "unlabelled"
+   "name": "audio"
+  },
+  {
+   "id": "core",
+   "measures": {
+    "fuzzy_match_percent": 0.0,
+    "matched_code": 0,
+    "matched_code_percent": 0.0,
+    "matched_functions": 0,
+    "matched_functions_percent": 0.0,
+    "total_code": 2017,
+    "total_functions": 46
+   },
+   "name": "core"
+  },
+  {
+   "id": "platform",
+   "measures": {
+    "fuzzy_match_percent": 0.0,
+    "matched_code": 0,
+    "matched_code_percent": 0.0,
+    "matched_functions": 0,
+    "matched_functions_percent": 0.0,
+    "total_code": 4455,
+    "total_functions": 8
+   },
+   "name": "platform"
   }
  ],
  "measures": {
@@ -69,7 +95,8 @@
     "complete": false,
     "module_name": "code_6000",
     "progress_categories": [
-     "unlabelled"
+     "core",
+     "platform"
     ],
     "source_path": "src/code_6000.s"
    },
@@ -328,7 +355,9 @@
     "complete": false,
     "module_name": "code_8018",
     "progress_categories": [
-     "unlabelled"
+     "audio",
+     "core",
+     "platform"
     ],
     "source_path": "src/code_8018.s"
    },
@@ -372,7 +401,7 @@
     "complete": false,
     "module_name": "code_8D33",
     "progress_categories": [
-     "unlabelled"
+     "platform"
     ],
     "source_path": "src/code_8D33.s"
    },

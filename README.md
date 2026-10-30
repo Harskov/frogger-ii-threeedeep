@@ -25,19 +25,19 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 
 ## Progress
 
-**0 of 56 game functions are matched** (0 of 6,688 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 0 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**0 of 56 game functions are matched** (0 of 6,688 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 56 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
-| M1 Contributable | current | public-build.json ok=None; matched outside their unit: 0 |
-| M2 Identified | later | name pass closed: False; unlabelled game functions: 56; review pending: 0 |
-| M3 Platform boundary | later | 0/0 platform functions matched (no function carries the label; the labels are not all written yet); PLATFORM.md present |
-| M4 Core | later | 0/0 core functions matched (no function carries the label; the labels are not all written yet); FORMATS.md missing |
-| M5 Gameplay | later | 0/0 gameplay functions matched (no function carries the label; the labels are not all written yet) |
+| M1 Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
+| M2 Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
+| M3 Platform boundary | current | 0/8 platform functions matched; PLATFORM.md present |
+| M4 Core | later | 0/46 core functions matched; FORMATS.md missing |
+| M5 Gameplay | done | 0/0 gameplay functions matched (no function carries the label) |
 | M6 Complete | later | 0/56 game functions matched; check ok=True |
 | M7 Documented | later | docs.py check ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: no name pass closed; named types with two layouts: 0 |
+| M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
 
