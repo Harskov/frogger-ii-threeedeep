@@ -42,7 +42,7 @@ The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
 ## How the source was made, and the AI disclosure
 
 The source here was written function by function and accepted only when the pinned toolchain rebuilt it to match the
-original under the project's criterion (not pinned yet (the calibration step has not run)). Much of it was drafted with AI assistance (Claude, and the
+original under the project's criterion (the compiled code must be byte for byte the original's). Much of it was drafted with AI assistance (Claude, and the
 batch lane's models); every accepted function was rebuilt and compared by the tooling on the maintainer's machine, and
 the commit that adds a function carries a credit line naming who wrote it (`Co-Authored-By: Claude <noreply@anthropic.com>`
 for the operator's model, `Assisted-by: <model> (batch)` for the batch lane). A name — of a function, a type, a struct member

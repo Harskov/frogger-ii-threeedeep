@@ -2,13 +2,13 @@
 
 Pull requests are welcome on `src/`. The maintainer's tooling imports a merged pull request's source at the next run,
 rebuilds it with the pinned toolchain and records a match only when the rebuilt code matches the original under the
-project's criterion (not pinned yet (the calibration step has not run)); a function that does not match stays as the reference line. Everything outside
+project's criterion (the compiled code must be byte for byte the original's); a function that does not match stays as the reference line. Everything outside
 `src/` (the documentation, the symbol map, shared headers) is generated from the maintainer's workbench, so a correction
 there is welcome as an issue and is carried over by hand.
 
 ## The toolchain
 
-not pinned yet; criterion `unpinned`. `python3 configure.py` installs it from the pinned release into `tools/` and
+a52asm 1; criterion `bytes`. `python3 configure.py` installs it from the pinned release into `tools/` and
 `tools/check.py` compares the rebuilt artifact with your own original. No scratch from decomp.me or any other site is
 copied here: the work is clean-room from the original file.
 
