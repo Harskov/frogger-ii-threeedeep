@@ -2,7 +2,7 @@ name	unit	kind	status	label	evidence
 func_6000	code_6000	function	asm	platform	the cartridge's start vector (GOCART, $BFFE) points at it
 func_6086	code_6000	function	asm	core	called from func_63A9; it touches no audio or display register
 func_60B5	code_6000	function	asm	platform	it stores to the display register NMIEN at $60BA
-func_63A9	code_6000	function	asm	platform	its address is stored to the interrupt vector VVBLKD
+func_63A9	code_6000	function	matched	platform	its address is stored to the interrupt vector VVBLKD
 func_6F88	code_6000	function	asm	core	called from func_63A9; it touches no audio or display register
 func_8018	code_8018	function	asm	core	called from func_6000, func_60B5; it touches no audio or display register
 func_8068	code_8018	function	asm	core	called from func_8018; it touches no audio or display register

@@ -72,5 +72,8 @@ emulator provides these.
 | Vector | Handler |
 |---|---|
 | VVBLKD | func_63A9 |
+| VVBLKD | func_877A |
 | VDSLST | func_8D33 |
+| VDSLST | func_8DEE |
+| VDSLST | func_8E9A |
 | VKYBDI | func_8F17 |

@@ -29,11 +29,11 @@
   {
    "id": "platform",
    "measures": {
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 68.22,
+    "matched_code": 3039,
+    "matched_code_percent": 68.22,
+    "matched_functions": 1,
+    "matched_functions_percent": 12.5,
     "total_code": 4455,
     "total_functions": 8
    },
@@ -42,11 +42,11 @@
  ],
  "measures": {
   "complete_units": 0,
-  "fuzzy_match_percent": 0.0,
-  "matched_code": 0,
-  "matched_code_percent": 0.0,
-  "matched_functions": 0,
-  "matched_functions_percent": 0.0,
+  "fuzzy_match_percent": 45.44,
+  "matched_code": 3039,
+  "matched_code_percent": 45.44,
+  "matched_functions": 1,
+  "matched_functions_percent": 1.79,
   "total_code": 6688,
   "total_functions": 56,
   "total_units": 3
@@ -70,7 +70,7 @@
      "size": 756
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_63A9",
      "size": 3039
     },
@@ -82,11 +82,11 @@
    ],
    "measures": {
     "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 74.61,
+    "matched_code": 3039,
+    "matched_code_percent": 74.61,
+    "matched_functions": 1,
+    "matched_functions_percent": 20.0,
     "total_code": 4073,
     "total_functions": 5,
     "total_units": 1
