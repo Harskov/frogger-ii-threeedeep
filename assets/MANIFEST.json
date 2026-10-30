@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "at": "2026-10-30T07:45:37Z",
+  "assets": [
+    {
+      "name": "D_6FE9",
+      "addr": "$6FE9",
+      "size": 4119,
+      "kind": "bytes",
+      "sha256": "a101095912e47e96308d3ef08d977cc36ba6dec02ea681524f1fa085576d47b5",
+      "source": false,
+      "path": "assets/D_6FE9.bin"
+    },
+    {
+      "name": "D_8000",
+      "addr": "$8000",
+      "size": 24,
+      "kind": "pointers",
+      "sha256": "1963260dd1c8c0183f8af241db8b7d0d6c86267513c7e575ac058d59d3470968",
+      "source": true,
+      "path": "assets/D_8000.bin"
+    },
+    {
+      "name": "D_8858",
+      "addr": "$8858",
+      "size": 1243,
+      "kind": "bytes",
+      "sha256": "88e56160f39c27978e3adde8fb12ff67fffc10f0289c2d3e1d1d103b666ae936",
+      "source": false,
+      "path": "assets/D_8858.bin"
+    },
+    {
+      "name": "D_8F2A",
+      "addr": "$8F2A",
+      "size": 4307,
+      "kind": "bytes",
+      "sha256": "74d820a67d8c1b65638737199e2a356600d1b03cf57a6ba91f6930b066ae28f1",
+      "source": false,
+      "path": "assets/D_8F2A.bin"
+    },
+    {
+      "name": "D_9FFD",
+      "addr": "$9FFD",
+      "size": 3,
+      "kind": "header",
+      "sha256": "e5f753c0f0a54e9d35ac0d5514f622742ad8b7fa8108f8c422238d7fd5a5e8b0",
+      "source": true,
+      "path": "assets/D_9FFD.bin"
+    }
+  ],
+  "note": "the cartridge's data blocks; their bytes are extracted from the user's copy (data --extract) and never committed"
+}
