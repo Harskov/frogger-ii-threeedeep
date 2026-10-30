@@ -1,0 +1,75 @@
+# Frogger II Threeedeep
+
+[![Audit](https://github.com/Harskov/frogger-ii-threeedeep/actions/workflows/audit.yml/badge.svg)](https://github.com/Harskov/frogger-ii-threeedeep/actions/workflows/audit.yml)
+
+A decompilation of Frogger II Threeedeep (Atari 5200). It builds the following file:
+
+| File | SHA-1 | Size |
+|---|---|---|
+| `Frogger II - Threeedeep! (USA).a52` | `3d815594cf674694b04bb0ff90bf635d7d402fc2` | 16384 bytes |
+
+**This repository contains no game assets**: no original file, no extracted asset, no decompiler output and no reference
+P-code or assembly. Building it needs your own copy of the game. The source was written function by function, much of it
+with AI assistance, and accepted only when the pinned toolchain rebuilt it to match the original; see
+[How the source was made](#how-the-source-was-made-and-the-ai-disclosure).
+
+## Building
+
+1. Clone this repository.
+2. Put your own copy of the cartridge at `orig/Frogger II - Threeedeep! (USA).a52` (its SHA-1 must be the one above).
+3. `python3 configure.py` reassembles the image from `src/` with `tools/a52asm.py` (Python's standard library
+   only; the source is in ca65's syntax) and runs `tools/check.py`, which
+   compares it with your original byte for byte and prints `check: OK` when they agree.
+
+## Progress
+
+**0 of 0 game functions are matched** (0 of 0 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 0 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+
+| Milestone | Status | Exit judged on |
+|---|---|---|
+| M1 Contributable | current | public-build.json ok=None; matched outside their unit: 0 |
+| M2 Identified | later | name pass closed: False; unlabelled game functions: 0; review pending: 0 |
+| M3 Platform boundary | later | 0/0 platform functions matched (no function carries the label; the labels are not all written yet); PLATFORM.md missing |
+| M4 Core | later | 0/0 core functions matched (no function carries the label; the labels are not all written yet); FORMATS.md missing |
+| M5 Gameplay | later | 0/0 gameplay functions matched (no function carries the label; the labels are not all written yet) |
+| M6 Complete | later | 0/0 game functions matched; check ok=None |
+| M7 Documented | later | docs.py check ok=None (never run) |
+| M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
+| M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: no name pass closed; named types with two layouts: 0 |
+
+The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
+
+## How the source was made, and the AI disclosure
+
+The source here was written function by function and accepted only when the pinned toolchain rebuilt it to match the
+original under the project's criterion (not pinned yet (the calibration step has not run)). Much of it was drafted with AI assistance (Claude, and the
+batch lane's models); every accepted function was rebuilt and compared by the tooling on the maintainer's machine, and
+the commit that adds a function carries a credit line naming who wrote it (`Co-Authored-By: Claude <noreply@anthropic.com>`
+for the operator's model, `Assisted-by: <model> (batch)` for the batch lane). A name — of a function, a type, a struct member
+or a global — is written only after a script has checked each fact it cites against the code (a string, an SDK prototype, a
+library symbol, a checked caller, what the matched code does with a member) and every word of the name against those facts;
+otherwise the systematic placeholder stays. [docs/NAMES.md](docs/NAMES.md) lists every name with its evidence, so each one can
+be checked again. A function marked `// !FAKE:` matches
+through an implausible form and is listed as readability debt in [ROADMAP.md](ROADMAP.md).
+
+## Platform: Atari 5200
+
+The game is an Atari 5200 cartridge, written in 6502 assembly. `src/` holds that code in ca65's syntax, one file per stretch of code between two data blocks (`src/code_<address>.s`), each function beginning at its label; `include/atari5200.inc` names the console's registers (Atari's own names, as cc65 carries them) and `include/ram.inc` the RAM the code uses. A function is accepted when its source assembles to exactly the original's bytes at its address. Data blocks (pictures, tables, text) stay in your own copy of the cartridge: the build takes their bytes from it, except a pointer table, a fill run or the cartridge header written as source under `src/data/`. The rebuild must give an image byte-identical to your copy (`python3 configure.py`).
+
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): the layout, the toolchain, the naming rule, the readability lint and what the
+maintainer's tooling does with a merged pull request.
+
+## Layout
+
+`src/` the source in the layout the toolchain consumes (one file per unit; a function not yet accepted is a reference
+line) · `docs/` the architecture, the subsystem pages, the code map and `NAMES.md` (every name and its evidence) · `config/atari5200-ca65/` the toolchain pin and the
+checksum · `symbols/` the symbol map with its evidence · `tools/` the contributor copies of the lint and the check ·
+`progress/report.json` the progress report.
+
+## License
+
+The source in this repository is dedicated to the public domain under CC0 1.0 Universal (see LICENSE). The game itself is not
+covered: nothing of it is here.

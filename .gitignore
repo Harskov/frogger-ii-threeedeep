@@ -1,0 +1,15 @@
+# your own copy of the game goes here and never into git
+orig/*
+!orig/.gitkeep
+build/
+tools/*
+!tools/check.py
+!tools/audit_public.py
+!tools/lint_*.py
+reference/
+__pycache__/
+*.pyc
+*.a52
+*.car
+/assets/*
+!/assets/MANIFEST.json

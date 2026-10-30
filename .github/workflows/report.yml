@@ -1,0 +1,33 @@
+name: Progress report
+
+# Validates the committed progress reports (progress/report.json, and progress/<VERSION>/report.json for a further release;
+# the objdiff report shape) on every push to main. The reports are written by the maintainer's pipeline from its match
+# records; nothing from the game is needed here.
+# No report yet: once one is written, it is uploaded as the artifact <VERSION>_report for ByteMatch.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report present
+        id: report
+        run: echo "present=$([ -f progress/report.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Validate the report
+        if: steps.report.outputs.present == 'true'
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+          for p in sorted(pathlib.Path("progress").rglob("report.json")):
+              r = json.loads(p.read_text(encoding="utf-8"))
+              assert int(r.get("version") or 0) == 2 and isinstance(r.get("measures"), dict), f"{p}: not an objdiff v2 report"
+              m = r["measures"]
+              print(f"{p}: {m.get('matched_functions', 0)}/{m.get('total_functions', 0)} functions, {m.get('matched_code_percent', 0)} % code")
+          EOF
