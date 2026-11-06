@@ -1,4 +1,77 @@
-; @reference func_6000
+; The start vector: clears zero page and the POKEY, GTIA and ANTIC registers, takes the six BIOS vectors from D_8F2A+$14 (VVBLKD gets func_63A9),
+; builds the bit-reversed byte table at D_3000 and through it writes to $3100 a mirrored copy of the bytes at $8A6D, up to their $FF end: the
+; right half of each two-player shape. Then sets D_00A1 to 3, calls func_8018 and runs on into func_6086.
+func_6000:
+        lda     #$00
+        tax
+@L_6003:
+        sta     AUDF1,x
+        sta     HPOSP0,x
+        sta     DMACTL,x
+        sta     D_0000,x
+        inx
+        bne     @L_6003
+        ldx     #$0B
+@L_6013:
+        lda     D_8F2A+$14,x
+        sta     VIMIRQ,x
+        dex
+        bpl     @L_6013
+        lda     #$00
+        sta     NMIEN
+        sta     D_0003
+        sta     AUDCTL
+        sta     D_0082
+        tax
+        lda     #$03
+        sta     GRACTL
+        lda     #$11
+        sta     PRIOR
+        lda     #$3E
+        sta     D_0007
+        lda     #$02
+        sta     CHACTL
+        sta     SKCTL
+        lda     #$28
+        sta     PMBASE
+        lda     #$40
+        sta     D_0000
+        sta     IRQEN
+@L_604B:
+        ldy     #$07
+        txa
+@L_604E:
+        lsr     a
+        rol     D_3000,x
+        dey
+        bpl     @L_604E
+        inx
+        bne     @L_604B
+        lda     #<(D_8858+$215)
+        sta     D_0090
+        lda     #>(D_8858+$215)
+        sta     D_0091
+        lda     #<$3100
+        sta     D_0094
+        lda     #>$3100
+        sta     D_0095
+        ldy     #$00
+@L_606A:
+        lda     (D_0090),y
+        tax
+        lda     D_3000,x
+        sta     (D_0094),y
+        cmp     #$FF
+        beq     @L_607F
+        iny
+        bne     @L_606A
+        inc     D_0091
+        inc     D_0095
+        bne     @L_606A
+@L_607F:
+        ldx     #$03
+        stx     D_00A1
+        jsr     func_8018
 ; Clears zero page $83-$FF, sets the starting values (D_00F7 to $60, as the handler does at @L_6468) and seeds the
 ; stick's four edges at D_0550 from the limits at D_6FE9 that func_6F88 holds them to, then falls into func_60B5.
 ; The vertical-blank handler jumps here after setting D_0080 to 1: probably the start of a game.

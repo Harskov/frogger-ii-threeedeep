@@ -172,7 +172,75 @@ func_80FB:
         bpl     @L_811A
 @L_8122:
         rts
-; @reference func_8123
+; called from the idle loop when D_00E9 is set, probably the frog's death: clears the round's flags, and while D_0080 is set plays the three
+; frames in the tables at D_8858+$2E4 and +$2EA, then takes one from D_009C (the count func_80FB shows); below zero it clears D_0080, puts
+; "GAME OVER" (the header's name field) at D_1F38 and starts the tune; otherwise it restarts screen 1 through func_60B5
+func_8123:
+        lda     #$00
+        sta     D_00E7
+        sta     D_00E6
+        sta     D_00E5
+        sta     D_00C9
+        sta     D_00A4
+        sta     D_00A5
+        sta     D_00F4
+        sta     D_00F9
+        lda     D_0080
+        bne     @L_813A
+        rts
+@L_813A:
+        lda     #$0C
+        jsr     func_84AC
+@L_813F:
+        lda     D_00A8
+        tay
+        asl     a
+        tax
+        lda     D_8858+$2E4,x
+        sta     D_0096
+        lda     D_8858+$2E5,x
+        sta     D_0097
+        lda     D_8858+$2EA,x
+        sta     D_008E
+        lda     D_8858+$2EB,x
+        sta     D_008F
+        lda     D_8F2A+$20,y
+        sta     D_0008
+        sta     D_0009
+        jsr     func_81EB
+        ldx     D_00A8
+        ldy     D_8858+$2E1,x
+        jsr     func_81A8
+        inc     D_00A8
+        lda     D_00A8
+        cmp     #$03
+        bcc     @L_813F
+        ldy     #$F0
+        jsr     func_81A8
+        dec     D_009C
+        lda     D_009C
+        bpl     @L_8192
+        lda     #$00
+        sta     D_0080
+        ldx     #$08
+@L_8183:
+        lda     D_8F2A+$10C7,x
+        sta     D_1F38,x
+        dex
+        bpl     @L_8183
+        stx     D_008A
+        jsr     func_81FE
+        rts
+@L_8192:
+        jsr     func_80FB
+        jsr     func_824C
+        sta     D_00E9
+        sta     HITCLR
+        lda     #$01
+        sta     D_00A1
+        lda     #$60
+        sta     D_00F7
+        jmp     func_60B5
 ; a busy-wait delay: the Y register counts the outer rounds of 256 inner steps
 func_81A8:
         ldx     #$00
@@ -407,7 +475,106 @@ func_82F6:
         adc     #$08
         sta     HPOSP1
         rts
-; @reference func_8302
+; the test on row 0: a code $09-$1D under the player inside one of screen D_00A1's three position ranges fills that slot: its bit in D_0098, one more in
+; D_009B, 1000 on the score, and on into func_83A8, which draws the block and returns 0; anywhere else screen 0 returns 1, screen 1 returns 0 on a
+; blank code or else restarts at screen 0 through func_60B5, and any other screen returns 3; the position wraps in the 48-byte window
+func_8302:
+        jsr     func_82BA
+        cmp     #$1E
+        bcc     @L_8326
+@L_8309:
+        lda     D_00A1
+        bne     @L_8310
+        lda     #$01
+        rts
+@L_8310:
+        cmp     #$01
+        bne     @L_8323
+        jsr     func_82BA
+        cmp     #$00
+        bne     @L_831C
+        rts
+@L_831C:
+        lda     #$00
+        sta     D_00A1
+        jmp     func_60B5
+@L_8323:
+        lda     #$03
+        rts
+@L_8326:
+        cmp     #$09
+        bcc     @L_8309
+        ldx     #$FF
+        tya
+        clc
+        adc     D_0092
+        cmp     #$90
+        bcc     @L_8337
+        sec
+        sbc     #$30
+@L_8337:
+        ldy     D_00A1
+        beq     @L_8355
+        cmp     #$6A
+        bcc     @L_8309
+        cmp     #$6E
+        bcc     @L_836F
+        cmp     #$76
+        bcc     @L_8309
+        cmp     #$7A
+        bcc     @L_836E
+        cmp     #$82
+        bcc     @L_8309
+        cmp     #$86
+        bcs     @L_8309
+        bcc     @L_836D
+@L_8355:
+        cmp     #$69
+        bcc     @L_8309
+        cmp     #$6C
+        bcc     @L_836F
+        cmp     #$6F
+        bcc     @L_8309
+        cmp     #$72
+        bcc     @L_836E
+        cmp     #$75
+        bcc     @L_8309
+        cmp     #$78
+        bcs     @L_8309
+@L_836D:
+        inx
+@L_836E:
+        inx
+@L_836F:
+        inx
+        stx     D_00C5
+        ldy     D_00A1
+        lda     #$01
+@L_8376:
+        cpx     #$00
+        beq     @L_837F
+        asl     a
+        dex
+        jmp     @L_8376
+@L_837F:
+        stx     D_00F4
+        ora     D_0098,y
+        sta     D_0098,y
+        inc     D_009B
+        jsr     func_865F
+        lda     #$40
+        sta     D_00E8
+        jsr     func_81FE
+        lda     #$0F
+        jsr     func_84AC
+        lda     #$10
+        sta     D_00BB
+        jsr     func_8226
+        lda     D_00A5
+        beq     @L_83A6
+        jsr     func_858D
+@L_83A6:
+        ldx     D_00C5
 ; draws a 3-by-4 block of character codes behind the pointer for entry X: the pointer is the word for that entry in the table at
 ; D_8F2A+$61D when D_00A1 is set, else the word at D_8F2A+$623 plus 3; rows 0 and $30 get $1E-$20, rows $60 and $90 get $21-$23
 ; returns A = 0
@@ -493,7 +660,35 @@ func_83F8:
         jsr     func_84AC
 @L_842A:
         rts
-; @reference func_842B
+; draws the object at slot $90: shape $0B on the player 3 page and $0C on player 2 while bit 7 of D_0522 is set, else $0D and $0E;
+; while D_00F5 is set the player 3 shape goes by D_00E2's bit 2 instead: $0F with sound entry $0B when it is set, else $0D
+; the bne after the load of $0F is always taken: the value is nonzero
+func_842B:
+        lda     D_00F5
+        beq     @L_843E
+        lda     D_00E2
+        and     #$04
+        beq     @L_8445
+        lda     #$0B
+        jsr     func_84AC
+        lda     #$0F
+        bne     @L_8447
+@L_843E:
+        lda     #$0B
+        bit     D_0522
+        bmi     @L_8447
+@L_8445:
+        lda     #$0D
+@L_8447:
+        ldx     #$90
+        jsr     func_860D
+        lda     #$0C
+        bit     D_0522
+        bmi     @L_8455
+        lda     #$0E
+@L_8455:
+        ldx     #$90
+        jmp     func_85F8
 ; sets D_052B to 1, keeps the low six bits of a RANDOM read in D_052A, and sets D_052C to $68, $80 or $98 as that read falls in the lower, middle or upper third
 func_845A:
         lda     #$01
@@ -827,7 +1022,37 @@ func_865F:
         adc     #$0A
         sta     D_1F02
         rts
-; @reference func_866E
+; starts entry Y (0 or 1): for entry 0, D_054C becomes 1 when D_00A0 is 5 or more, else 0; puts the entry at x $D0 (HPOSP2 plus Y),
+; picks a random $8C-$9B into D_0546 and X, sets D_0542, D_0540 and D_00BC to 1, and draws shape 1 there through
+; func_860D for entry 1, else func_85F8
+func_866E:
+        cpy     #$00
+        bne     @L_8680
+        sty     D_054C
+        lda     D_00A0
+        cmp     #$05
+        bcc     @L_8680
+        lda     #$01
+        sta     D_054C
+@L_8680:
+        lda     #$D0
+        sta     D_0544,y
+        sta     HPOSP2,y
+        lda     RANDOM
+        and     #$0F
+        clc
+        adc     #$8C
+        sta     D_0546,y
+        tax
+        lda     #$01
+        sta     D_0542,y
+        sta     D_0540,y
+        sta     D_00BC,y
+        cpy     #$01
+        beq     @L_86A6
+        jmp     func_85F8
+@L_86A6:
+        jmp     func_860D
 ; stores in D_0548 for entry Y a random step of 0 to -3 (a two-bit random value negated), returning through func_86B6
 func_86A9:
         lda     RANDOM
@@ -839,7 +1064,38 @@ func_86A9:
 ; func_86B7's early return, a branch target; func_86A9 runs on into it
 func_86B6:
         rts
-; @reference func_86B7
+; counts down the timer D_0542 for entry Y and returns while it stays at zero or above; when it runs out, reloads it with 0 when
+; D_0540 for the entry is 1, else 4, toggles D_00BC for the entry between 0 and 1, and draws that shape at the slot in D_0546
+; through func_860D for entry 1, else func_85F8; each beq after lda #$00 is always taken
+func_86B7:
+        tya
+        tax
+        dec     D_0542,x
+        bpl     func_86B6
+        lda     D_0540,y
+        cmp     #$01
+        bne     @L_86C9
+        lda     #$00
+        beq     @L_86CB
+@L_86C9:
+        lda     #$04
+@L_86CB:
+        sta     D_0542,y
+        lda     D_0546,y
+        tax
+        lda     D_00BC,y
+        beq     @L_86DB
+        lda     #$00
+        beq     @L_86DD
+@L_86DB:
+        lda     #$01
+@L_86DD:
+        sta     D_00BC,y
+        cpy     #$01
+        beq     @L_86E7
+        jmp     func_85F8
+@L_86E7:
+        jmp     func_860D
 ; clears the collision latches and erases shape 0 at entry Y's slot in D_0546 (A = $80 sets the erase bit), on the player 3 page
 ; for entry 1, else on the player 2 page
 func_86EA:
@@ -872,7 +1128,41 @@ func_86FC:
         sta     (D_00E0),y
         inc     D_00E0
         rts
-; @reference func_871C
+; draws the object at slot $32 on the player 2, player 3 and missile pages: shapes 5, 6 and 7 with double-width missiles when D_00A0 is
+; 3 or more and, while D_00F4 is set, RANDOM's top bit is clear; else shapes 8, 9 and $0A at normal width
+; keeps 5 or 8 in D_00FB and clears D_053C; func_85E0 leaves each shape in D_00DC, so the inc gives the next; the bne is always taken
+func_871C:
+        lda     D_00A0
+        cmp     #$03
+        bcc     @L_8734
+        lda     D_00F4
+        beq     @L_872B
+        lda     RANDOM
+        bmi     @L_8734
+@L_872B:
+        lda     #$55
+        sta     SIZEM
+        lda     #$05
+        bne     @L_873B
+@L_8734:
+        lda     #$00
+        sta     SIZEM
+        lda     #$08
+@L_873B:
+        sta     D_00FB
+        ldx     #$32
+        jsr     func_85F8
+        ldx     #$32
+        inc     D_00DC
+        lda     D_00DC
+        jsr     func_860D
+        ldx     #$32
+        inc     D_00DC
+        lda     D_00DC
+        jsr     func_8622
+        lda     #$00
+        sta     D_053C
+        rts
 ; copies entries $0F less D_0537 down to 0 of the three tables at $8C99, $8CB5 and $8CD3 to the player 2, player 3 and missile
 ; pages, from slot $62 downward: 16 less D_0537 bytes of each
 func_875A:
