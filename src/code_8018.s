@@ -1,47 +1,993 @@
-; @reference func_8018
-; @reference func_8068
-; @reference func_808A
-; @reference func_80A5
-; @reference func_80D2
-; @reference func_80FB
+; runs a list of block copies for entry D_00A1: three word tables at D_8000, D_8000+8 and D_8000+$10 give the pointers in D_0090,
+; D_0092 and D_0094 to lists of sources, destinations and 16-bit counts; each entry is loaded into D_0083, D_0087 and D_0085
+; and copied by func_8068, until an entry whose count is zero ends the list
+func_8018:
+        ldx     #$FF
+        stx     D_0089
+        lda     D_00A1
+        asl     a
+        tax
+        lda     D_8000,x
+        sta     D_0090
+        lda     D_8000+1,x
+        sta     D_0091
+        lda     D_8000+8,x
+        sta     D_0092
+        lda     D_8000+9,x
+        sta     D_0093
+        lda     D_8000+$10,x
+        sta     D_0094
+        lda     D_8000+$11,x
+        sta     D_0095
+@L_803E:
+        inc     D_0089
+        lda     D_0089
+        asl     a
+        tay
+        lda     (D_0090),y
+        sta     D_0083
+        lda     (D_0092),y
+        sta     D_0087
+        lda     (D_0094),y
+        sta     D_0085
+        iny
+        lda     (D_0090),y
+        sta     D_0084
+        lda     (D_0092),y
+        sta     D_0088
+        lda     (D_0094),y
+        sta     D_0086
+        ora     D_0085
+        beq     @L_8067
+        jsr     func_8068
+        jmp     @L_803E
+@L_8067:
+        rts
+; copies bytes from the pointer in D_0083 to the pointer in D_0087, stepping both pointers, until the 16-bit count in D_0085 runs out
+func_8068:
+        ldy     #$00
+@L_806A:
+        lda     (D_0083),y
+        sta     (D_0087),y
+        inc     D_0083
+        bne     @L_8074
+        inc     D_0084
+@L_8074:
+        inc     D_0087
+        bne     @L_807A
+        inc     D_0088
+@L_807A:
+        lda     D_0085
+        bne     @L_8084
+        lda     D_0086
+        beq     @L_8089
+        dec     D_0086
+@L_8084:
+        dec     D_0085
+        jmp     @L_806A
+@L_8089:
+        rts
+; clears the block at the pointer in D_0087, stepping the pointer, for the 16-bit count in D_0085 plus one bytes;
+; Y stays 0 throughout, so the tya gives a zero each time
+func_808A:
+        ldy     #$00
+@L_808C:
+        tya
+        sta     (D_0087),y
+        inc     D_0087
+        bne     @L_8095
+        inc     D_0088
+@L_8095:
+        lda     D_0085
+        bne     @L_809F
+        lda     D_0086
+        beq     @L_80A4
+        dec     D_0086
+@L_809F:
+        dec     D_0085
+        jmp     @L_808C
+@L_80A4:
+        rts
+; steps one display list line's scan address up by one: the table at $88A7 gives its low byte for entry X, and the caller keeps
+; D_0091 at $1E, the list's page; at the entry's start ($951B, $9531) plus $2F it reloads the start instead, a 48-byte window
+; the bne after the reload is taken: the start's high bytes at $9531 are never zero
+func_80A5:
+        ldy     #$00
+        lda     D_8858+$4F,x
+        sta     D_0090
+        lda     D_8F2A+$5F1,x
+        clc
+        adc     #$2F
+        cmp     (D_0090),y
+        bne     @L_80C3
+        lda     D_8F2A+$5F1,x
+        sta     (D_0090),y
+        iny
+        lda     D_8F2A+$607,x
+        sta     (D_0090),y
+        bne     @L_80D1
+@L_80C3:
+        lda     (D_0090),y
+        clc
+        adc     #$01
+        sta     (D_0090),y
+        iny
+        lda     (D_0090),y
+        adc     #$00
+        sta     (D_0090),y
+@L_80D1:
+        rts
+; steps the same scan address as func_80A5 down by one; at the entry's start in the table at $951B it adds $2F instead, wrapping
+; to the window's end; the branch past the count-down relies on the high byte staying nonzero after the add
+func_80D2:
+        ldy     #$00
+        lda     D_8858+$4F,x
+        sta     D_0090
+        lda     (D_0090),y
+        cmp     D_8F2A+$5F1,x
+        bne     @L_80EE
+        clc
+        adc     #$2F
+        sta     (D_0090),y
+        iny
+        lda     (D_0090),y
+        adc     #$00
+        sta     (D_0090),y
+        bne     @L_80FA
+@L_80EE:
+        sec
+        sbc     #$01
+        sta     (D_0090),y
+        iny
+        lda     (D_0090),y
+        sbc     #$00
+        sta     (D_0090),y
+@L_80FA:
+        rts
+; when D_0080 is nonzero: clears the 12 bytes of the table at D_1F38, then stores 3 into the first byte of each of the first D_009C pairs (none when D_009C is zero or negative)
+func_80FB:
+        lda     D_0080
+        beq     @L_8122
+        ldy     #$05
+        lda     #$00
+        tax
+@L_8104:
+        sta     D_1F38,x
+        inx
+        sta     D_1F38,x
+        inx
+        dey
+        bpl     @L_8104
+        ldy     D_009C
+        beq     @L_8122
+        bmi     @L_8122
+        ldx     #$00
+        dey
+        lda     #$03
+@L_811A:
+        sta     D_1F38,x
+        inx
+        inx
+        dey
+        bpl     @L_811A
+@L_8122:
+        rts
 ; @reference func_8123
-; @reference func_81A8
+; a busy-wait delay: the Y register counts the outer rounds of 256 inner steps
+func_81A8:
+        ldx     #$00
+@L_81AA:
+        dex
+        bne     @L_81AA
+        dey
+        bne     @L_81AA
+        rts
 ; @reference func_81B1
-; @reference func_81EB
-; @reference func_81FE
-; @reference func_820F
-; @reference func_8226
-; @reference func_824C
-; @reference func_8288
-; @reference func_82BA
-; @reference func_82C0
-; @reference func_82E2
-; @reference func_82F6
+; copies the 22 bytes behind the pointers in D_0096 and D_008E, last byte first, to the player 0 and player 1 pages, upward from
+; the index in D_00E4
+func_81EB:
+        ldx     D_00E4
+        ldy     #$15
+@L_81EF:
+        lda     (D_0096),y
+        sta     D_2C00,x
+        lda     (D_008E),y
+        sta     D_2D00,x
+        inx
+        dey
+        bpl     @L_81EF
+        rts
+; clears 22 bytes of the player 0 and player 1 pages, upward from the index in D_00E4
+func_81FE:
+        lda     #$00
+        ldx     D_00E4
+        ldy     #$15
+@L_8204:
+        sta     D_2C00,x
+        sta     D_2D00,x
+        inx
+        dey
+        bpl     @L_8204
+        rts
+; moves the player 0 and 1 pair: clears its 22 rows, sets D_00E3 to D_008D less 4 and places the players there, sets D_00E4 to
+; D_00AE less $14, and draws the rows again through func_81EB
+func_820F:
+        jsr     func_81FE
+        lda     D_008D
+        sec
+        sbc     #$04
+        sta     D_00E3
+        jsr     func_82F6
+        lda     D_00AE
+        sec
+        sbc     #$14
+        sta     D_00E4
+        jmp     func_81EB
+; adds the decimal amount in D_00BA (low) and D_00BB (high) to the three packed-decimal bytes at D_009D-D_009F, D_009D the top pair;
+; when the top pair changed, keeps it in D_00F4 and starts sound entry $11; either way it runs on into func_824C, which unpacks the digits
+; probably the score add
+func_8226:
+        lda     D_009D
+        sta     D_00F3
+        sed
+        lda     D_009F
+        clc
+        adc     D_00BA
+        sta     D_009F
+        lda     D_009E
+        adc     D_00BB
+        sta     D_009E
+        lda     D_009D
+        adc     #$00
+        sta     D_009D
+        cld
+        lda     D_009D
+        cmp     D_00F3
+        beq     func_824C
+        sta     D_00F4
+        lda     #$11
+        jsr     func_84AC
+; unpacks the three packed-decimal bytes at D_009D into six digit bytes at D_1F2E (each nibble plus $0A), clears D_00BB and D_00BA,
+; then blanks the leading zero digits (code $0A) with zero, always keeping the last digit; probably a score readout
+func_824C:
+        ldy     #$00
+        ldx     #$00
+@L_8250:
+        lda     D_009D,x
+        lsr     a
+        lsr     a
+        lsr     a
+        lsr     a
+        clc
+        adc     #$0A
+        sta     D_1F2E,y
+        iny
+        lda     D_009D,x
+        and     #$0F
+        clc
+        adc     #$0A
+        sta     D_1F2E,y
+        iny
+        inx
+        cpx     #$03
+        bcc     @L_8250
+        tya
+        sec
+        sbc     #$06
+        tay
+        lda     #$00
+        sta     D_00BB
+        sta     D_00BA
+@L_8278:
+        ldx     D_1F2E,y
+        cpx     #$0A
+        bne     @L_8287
+        sta     D_1F2E,y
+        iny
+        cpy     #$05
+        bcc     @L_8278
+@L_8287:
+        rts
+; unpacks the two BCD bytes D_00EC then D_00EB into four digit codes at D_1F4A (each nibble plus $0A),
+; then blanks the leading zero digits (code $0A) to 0, scanning at most four places
+func_8288:
+        ldx     #$01
+        ldy     #$00
+@L_828C:
+        lda     D_00EB,x
+        lsr     a
+        lsr     a
+        lsr     a
+        lsr     a
+        clc
+        adc     #$0A
+        sta     D_1F4A,y
+        iny
+        lda     D_00EB,x
+        and     #$0F
+        clc
+        adc     #$0A
+        sta     D_1F4A,y
+        iny
+        dex
+        bpl     @L_828C
+        lda     #$00
+        tay
+@L_82AA:
+        ldx     D_1F4A,y
+        cpx     #$0A
+        bne     @L_82B9
+        sta     D_1F4A,y
+        iny
+        cpy     #$04
+        bcc     @L_82AA
+@L_82B9:
+        rts
+; returns the character at the column for x position D_00E3 on the line func_82C0 picks
+func_82BA:
+        jsr     func_82C0
+        lda     (D_0092),y
+        rts
+; takes the row from func_82E2 and stores its line's scan address (the word at D_1E00, the display list, for entry 2*row+1 of the
+; table at $88A7) less 8 as the pointer in D_0092; Y returns D_00E3 plus 8, divided by 4, the column for that x position
+func_82C0:
+        jsr     func_82E2
+        asl     a
+        tax
+        inx
+        lda     D_00E3
+        clc
+        adc     #$08
+        lsr     a
+        lsr     a
+        tay
+        lda     D_8858+$4F,x
+        tax
+        lda     D_1E00,x
+        sec
+        sbc     #$08
+        sta     D_0092
+        lda     D_1E01,x
+        sbc     #$00
+        sta     D_0093
+        rts
+; sets D_00A2 to zero when D_00E7 is nonzero, else to D_00E4 less $1A divided by 16
+func_82E2:
+        lda     D_00E7
+        beq     @L_82EA
+        lda     #$00
+        beq     @L_82F3
+@L_82EA:
+        lda     D_00E4
+        sec
+        sbc     #$1A
+        lsr     a
+        lsr     a
+        lsr     a
+        lsr     a
+@L_82F3:
+        sta     D_00A2
+        rts
+; sets player 0 at the x position in D_00E3 and player 1 eight color clocks to its right
+func_82F6:
+        lda     D_00E3
+        sta     HPOSP0
+        clc
+        adc     #$08
+        sta     HPOSP1
+        rts
 ; @reference func_8302
-; @reference func_83A8
-; @reference func_83F8
+; draws a 3-by-4 block of character codes behind the pointer for entry X: the pointer is the word for that entry in the table at
+; D_8F2A+$61D when D_00A1 is set, else the word at D_8F2A+$623 plus 3; rows 0 and $30 get $1E-$20, rows $60 and $90 get $21-$23
+; returns A = 0
+func_83A8:
+        txa
+        asl     a
+        tax
+        ldy     D_00A1
+        beq     @L_83BC
+        lda     D_8F2A+$61D,x
+        sta     D_0090
+        lda     D_8F2A+$61E,x
+        sta     D_0091
+        jmp     @L_83CB
+@L_83BC:
+        lda     D_8F2A+$623,x
+        clc
+        adc     #$03
+        sta     D_0090
+        lda     D_8F2A+$624,x
+        adc     #$00
+        sta     D_0091
+@L_83CB:
+        lda     D_0090
+        clc
+        adc     #$30
+        sta     D_0094
+        lda     #$00
+        tay
+        adc     D_0091
+        sta     D_0095
+        lda     #$1E
+@L_83DB:
+        ldx     #$02
+@L_83DD:
+        sta     (D_0090),y
+        sta     (D_0094),y
+        clc
+        adc     #$01
+        iny
+        dex
+        bpl     @L_83DD
+        cpy     #$06
+        bcs     @L_83F5
+        tya
+        clc
+        adc     #$5D
+        tay
+        lda     #$21
+        bne     @L_83DB
+@L_83F5:
+        lda     #$00
+        rts
+; steps D_00CA by one in the direction bit 7 of D_0522 gives: up, wrapping to $09 once it reaches $D0, or down, wrapping to $E8 once it falls below $21;
+; stores it back and D_0521 as the same value plus 8; then, when D_00C2 is set, calls func_84AC with 2 on each tick of D_00E2 whose bits 1-4 are clear
+; the bcs after the wrap to $09 is always taken: the cmp left the carry set
+func_83F8:
+        bit     D_0522
+        bpl     @L_8409
+        inc     D_00CA
+        lda     D_00CA
+        cmp     #$D0
+        bcc     @L_8413
+        lda     #$09
+        bcs     @L_8413
+@L_8409:
+        dec     D_00CA
+        lda     D_00CA
+        cmp     #$21
+        bcs     @L_8413
+        lda     #$E8
+@L_8413:
+        sta     D_00CA
+        clc
+        adc     #$08
+        sta     D_0521
+        lda     D_00C2
+        beq     @L_842A
+        lda     D_00E2
+        and     #$1E
+        bne     @L_842A
+        lda     #$02
+        jsr     func_84AC
+@L_842A:
+        rts
 ; @reference func_842B
-; @reference func_845A
-; @reference func_847F
-; @reference func_84AC
-; @reference func_853D
-; @reference func_858D
-; @reference func_85E0
-; @reference func_85F8
-; @reference func_860D
-; @reference func_8622
-; @reference func_8637
-; @reference func_865F
+; sets D_052B to 1, keeps the low six bits of a RANDOM read in D_052A, and sets D_052C to $68, $80 or $98 as that read falls in the lower, middle or upper third
+func_845A:
+        lda     #$01
+        sta     D_052B
+        ldx     #$00
+        lda     RANDOM
+        cmp     #$55
+        bcc     @L_846E
+        inx
+        cmp     #$AA
+        bcc     @L_846E
+        inx
+@L_846E:
+        and     #$3F
+        sta     D_052A
+        lda     #$50
+@L_8475:
+        clc
+        adc     #$18
+        dex
+        bpl     @L_8475
+        sta     D_052C
+        rts
+; picks entry D_0523 of the two word tables at $8B82 and $8B8E as the pointers in D_00D0 and D_00D2, then copies the 15 bytes
+; behind each to the player 3 and missile pages, X downward from D_00AE
+func_847F:
+        lda     D_0523
+        asl     a
+        tax
+        lda     D_8858+$32A,x
+        sta     D_00D0
+        lda     D_8858+$336,x
+        sta     D_00D2
+        inx
+        lda     D_8858+$32A,x
+        sta     D_00D1
+        lda     D_8858+$336,x
+        sta     D_00D3
+        ldy     #$0E
+        ldx     D_00AE
+@L_849D:
+        lda     (D_00D0),y
+        sta     D_2F00,x
+        lda     (D_00D2),y
+        sta     D_2B00,x
+        dex
+        dey
+        bpl     @L_849D
+        rts
+; starts entry A of the sound table at D_8858+$78 unless D_00CB is set and A is no higher than the entry in D_00CC; reads the entry's
+; header into D_00CD-D_00CF, D_00ED and the bytes at D_00EF, and the second pointer D_00D6 from D_8F2A+$106E by D_00ED; silences channels 3 and 4
+; when D_0080 is clear a nonzero A is only stored in D_00F1; X and Y are kept; probably the sound effect trigger
+func_84AC:
+        sta     D_00F3
+        txa
+        pha
+        tya
+        pha
+        lda     D_0080
+        bne     @L_84BA
+        lda     D_00F3
+        bne     @L_8536
+@L_84BA:
+        ldx     D_00F3
+        lda     D_00CB
+        beq     @L_84CE
+        cpx     D_00CC
+        beq     @L_852A
+        bcc     @L_852A
+        lda     #$00
+        sta     AUDC1
+        sta     AUDC2
+@L_84CE:
+        stx     D_00CC
+        ldy     D_00F1
+        bne     @L_84D9
+        lda     D_8858+$65,x
+        sta     D_00F1
+@L_84D9:
+        lda     D_00CC
+        asl     a
+        tax
+        lda     D_8858+$78,x
+        sta     D_00D4
+        lda     D_8858+$79,x
+        sta     D_00D5
+        sta     D_00CB
+        ldy     #$00
+        ldx     #$00
+        lda     (D_00D4),y
+        sta     D_00CD
+        sta     D_00CF
+        dec     D_00CF
+        iny
+        lda     (D_00D4),y
+        sta     D_00CE
+        iny
+        lda     (D_00D4),y
+        sta     D_00ED
+@L_84FF:
+        iny
+        lda     (D_00D4),y
+        sta     D_00EF,x
+        inx
+        cpx     D_00CE
+        bne     @L_84FF
+        iny
+        tya
+        clc
+        adc     D_00D4
+        sta     D_00D4
+        lda     D_00D5
+        adc     #$00
+        sta     D_00D5
+        lda     D_00ED
+        asl     a
+        tax
+        lda     D_8F2A+$106E,x
+        sta     D_00D6
+        lda     D_8F2A+$106F,x
+        sta     D_00D7
+        lda     D_00F1
+        sta     D_00DE
+        sta     D_00DF
+@L_852A:
+        lda     #$00
+        sta     D_008A
+        sta     D_008B
+        sta     AUDC3
+        sta     AUDC4
+@L_8536:
+        sta     D_00F1
+        pla
+        tay
+        pla
+        tax
+        rts
+; finds, among the 48 bytes of row D_00A2's line (the word from the tables at D_8F2A+$5F1/$607, kept in D_00D0), the code $27 whose column x (index*4+$1C)
+; lies nearest D_00E3, stopping once the distance grows; snaps D_00E3 to that column, keeps the pointer's low byte plus the index in D_00D8 and D_00A5,
+; and moves the players there through func_82F6; with no $27 in the line the column comes from the pointer's own low byte
+func_853D:
+        lda     D_00A2
+        asl     a
+        tax
+        lda     D_8F2A+$5F1,x
+        sta     D_00D8
+        sta     D_00D0
+        lda     D_8F2A+$607,x
+        sta     D_00D9
+        sta     D_00D1
+        ldy     #$00
+        lda     #$FF
+        sta     D_00DD
+@L_8555:
+        lda     (D_00D0),y
+        cmp     #$27
+        bne     @L_8573
+        tya
+        asl     a
+        asl     a
+        clc
+        adc     #$1C
+        sec
+        sbc     D_00E3
+        bpl     @L_856B
+        eor     #$FF
+        clc
+        adc     #$01
+@L_856B:
+        cmp     D_00DD
+        bcs     @L_8578
+        sta     D_00DD
+        sty     D_00D8
+@L_8573:
+        iny
+        cpy     #$30
+        bne     @L_8555
+@L_8578:
+        lda     D_00D8
+        asl     a
+        asl     a
+        clc
+        adc     #$1C
+        sta     D_00E3
+        lda     D_00D8
+        clc
+        adc     D_00D0
+        sta     D_00D8
+        sta     D_00A5
+        jmp     func_82F6
+; clears two bytes at the pointer in D_00D8 in rows 0 and $60, clears D_00A5, steps D_053A and adds decimal $25 to the BCD pair D_00EB/D_00EC;
+; when D_053A reaches the entry for D_00A0 in the table at D_8F2A+$1D0, adds decimal $15 to D_00EC, starts sound entry $12 and copies 5 bytes from D_8F2A+$2D0 to D_1F3F
+; then sets D_00F1 to D_053A times 8 and leaves through func_84AC with sound entry 7
+func_858D:
+        lda     #$00
+        tay
+        sta     (D_00D8),y
+        iny
+        sta     (D_00D8),y
+        ldy     #$60
+        sta     (D_00D8),y
+        iny
+        sta     (D_00D8),y
+        sta     D_00A5
+        inc     D_053A
+        sed
+        lda     D_00EB
+        clc
+        adc     #$25
+        sta     D_00EB
+        lda     D_00EC
+        adc     #$00
+        sta     D_00EC
+        cld
+        ldx     D_00A0
+        lda     D_053A
+        cmp     D_8F2A+$1D0,x
+        bne     @L_85D3
+        sed
+        lda     #$15
+        clc
+        adc     D_00EC
+        sta     D_00EC
+        cld
+        lda     #$12
+        jsr     func_84AC
+        ldx     #$04
+@L_85CA:
+        lda     D_8F2A+$2D0,x
+        sta     D_1F3F,x
+        dex
+        bpl     @L_85CA
+@L_85D3:
+        lda     D_053A
+        asl     a
+        asl     a
+        asl     a
+        sta     D_00F1
+        lda     #$07
+        jmp     func_84AC
+; takes shape A: keeps it in D_00DC, loads the pointer in D_00DA from the word table at $8D03 (the doubling drops the top bit), and
+; returns in Y the byte at $8D23 for the low seven bits, the shape's last index
+func_85E0:
+        sta     D_00DC
+        asl     a
+        tay
+        lda     D_8858+$4AB,y
+        sta     D_00DA
+        lda     D_8858+$4AC,y
+        sta     D_00DB
+        lda     D_00DC
+        and     #$7F
+        tay
+        lda     D_8858+$4CB,y
+        tay
+        rts
+; copies shape A (func_85E0) to the player 2 page, its last byte at slot X and counting down; a set top bit in A writes zeros, erasing it
+func_85F8:
+        jsr     func_85E0
+@L_85FB:
+        bit     D_00DC
+        bpl     @L_8603
+        lda     #$00
+        beq     @L_8605
+@L_8603:
+        lda     (D_00DA),y
+@L_8605:
+        sta     D_2E00,x
+        dex
+        dey
+        bpl     @L_85FB
+        rts
+; copies shape A (func_85E0) to the player 3 page, its last byte at slot X and counting down; a set top bit in A writes zeros, erasing it
+func_860D:
+        jsr     func_85E0
+@L_8610:
+        bit     D_00DC
+        bpl     @L_8618
+        lda     #$00
+        beq     @L_861A
+@L_8618:
+        lda     (D_00DA),y
+@L_861A:
+        sta     D_2F00,x
+        dex
+        dey
+        bpl     @L_8610
+        rts
+; copies shape A (func_85E0) to the missile page, its last byte at slot X and counting down; a set top bit in A writes zeros, erasing it
+func_8622:
+        jsr     func_85E0
+@L_8625:
+        bit     D_00DC
+        bpl     @L_862D
+        lda     #$00
+        beq     @L_862F
+@L_862D:
+        lda     (D_00DA),y
+@L_862F:
+        sta     D_2B00,x
+        dex
+        dey
+        bpl     @L_8625
+        rts
+; erases the shape at the slot in D_0533 (argument $82: the set top bit makes func_85F8 write zeros), picks a new slot at random
+; from the eight at @L_8657, draws shape 2 there with func_85F8, and sets D_0532 to $FF
+func_8637:
+        lda     #$82
+        ldx     D_0533
+        jsr     func_85F8
+        lda     RANDOM
+        and     #$07
+        tax
+        lda     @L_8657,x
+        tax
+        stx     D_0533
+        lda     #$02
+        jsr     func_85F8
+        lda     #$FF
+        sta     D_0532
+        rts
+@L_8657:
+        .byte   $3E,$AE,$BE,$3E,$AE,$BE,$3E,$BE
+; stores in D_1F02 the digit code (value plus $0A, as in func_824C) of entry D_00A0 of the byte table at $9F88 less D_009B
+func_865F:
+        ldx     D_00A0
+        lda     D_8F2A+$105E,x
+        sec
+        sbc     D_009B
+        clc
+        adc     #$0A
+        sta     D_1F02
+        rts
 ; @reference func_866E
-; @reference func_86A9
-; @reference func_86B6
+; stores in D_0548 for entry Y a random step of 0 to -3 (a two-bit random value negated), returning through func_86B6
+func_86A9:
+        lda     RANDOM
+        and     #$03
+        eor     #$FF
+        clc
+        adc     #$01
+        sta     D_0548,y
+; func_86B7's early return, a branch target; func_86A9 runs on into it
+func_86B6:
+        rts
 ; @reference func_86B7
-; @reference func_86EA
-; @reference func_86FC
+; clears the collision latches and erases shape 0 at entry Y's slot in D_0546 (A = $80 sets the erase bit), on the player 3 page
+; for entry 1, else on the player 2 page
+func_86EA:
+        sta     HITCLR
+        ldx     D_0546,y
+        lda     #$80
+        cpy     #$01
+        beq     @L_86F9
+        jmp     func_85F8
+@L_86F9:
+        jmp     func_860D
+; clears two bytes at the pointer in D_00E0 in each of four rows $30 apart, then steps the pointer's low byte
+func_86FC:
+        ldy     #$00
+        tya
+        sta     (D_00E0),y
+        iny
+        sta     (D_00E0),y
+        ldy     #$30
+        sta     (D_00E0),y
+        iny
+        sta     (D_00E0),y
+        ldy     #$60
+        sta     (D_00E0),y
+        iny
+        sta     (D_00E0),y
+        ldy     #$90
+        sta     (D_00E0),y
+        iny
+        sta     (D_00E0),y
+        inc     D_00E0
+        rts
 ; @reference func_871C
-; @reference func_875A
-; @reference func_877A
-; @reference func_8791
-; @reference func_87D8
-; @reference func_8835
-; @reference func_8844
+; copies entries $0F less D_0537 down to 0 of the three tables at $8C99, $8CB5 and $8CD3 to the player 2, player 3 and missile
+; pages, from slot $62 downward: 16 less D_0537 bytes of each
+func_875A:
+        ldx     #$62
+        lda     #$0F
+        sec
+        sbc     D_0537
+        tay
+@L_8763:
+        lda     D_8858+$441,y
+        sta     D_2E00,x
+        lda     D_8858+$45D,y
+        sta     D_2F00,x
+        lda     D_8858+$47B,y
+        sta     D_2B00,x
+        dex
+        dey
+        bpl     @L_8763
+        rts
+; the deferred vertical-blank handler while a screen is built (func_60B5 points VVBLKD here with the display list at $9F95, then at
+; func_63A9): steps the tick D_00E2, plays the tune, sets CHBASE to $40, stops channels 1 and 2 and leaves through the BIOS
+func_877A:
+        inc     D_00E2
+        jsr     func_8791
+        lda     #$40
+        sta     CHBASE
+        lda     #$00
+        sta     D_00CB
+        sta     AUDC1
+        sta     AUDC2
+        jmp     $FCB2
+; while D_008A is set, every eighth tick of D_00E2 steps through the byte list at D_8F2A+$49: the low nibble picks the channel 3 pitch, the high nibble the channel 4 pitch (a negative byte silences channel 4)
+; a zero byte ends the list: clears D_008A and silences both channels; probably a two-voice tune
+func_8791:
+        lda     D_008A
+        beq     @L_87CE
+        lda     D_00E2
+        and     #$07
+        bne     @L_87CE
+        lda     #$A8
+        sta     AUDC3
+        lda     #$A6
+        sta     AUDC4
+        ldx     D_008B
+        lda     D_8F2A+$49,x
+        beq     @L_87CF
+        bpl     @L_87B5
+        lda     #$00
+        sta     AUDC4
+        beq     @L_87C0
+@L_87B5:
+        lsr     a
+        lsr     a
+        lsr     a
+        lsr     a
+        tay
+        lda     D_8F2A+$10C1,y
+        sta     AUDF4
+@L_87C0:
+        lda     D_8F2A+$49,x
+        and     #$0F
+        tay
+        lda     D_8F2A+$10B6,y
+        sta     AUDF3
+        inc     D_008B
+@L_87CE:
+        rts
+@L_87CF:
+        sta     D_008A
+        sta     AUDC3
+        sta     AUDC4
+        rts
+; fills the rows at $1F00 from the tables in D_8F2A: when D_0080 is set, 6 bytes at D_1F44, 24 at D_1F03, D_1F13 from D_00A0 plus D_00FC plus 11, then func_865F;
+; otherwise 11 bytes at D_1F09 from one of two tables chosen by D_0081, 7 at D_1F02, 18 at D_1F15, and D_1F23 from D_0082 plus $8B
+func_87D8:
+        lda     D_0080
+        beq     @L_8802
+        ldx     #$05
+@L_87DE:
+        lda     D_8F2A+$4E3,x
+        sta     D_1F44,x
+        dex
+        bpl     @L_87DE
+        ldx     #$17
+@L_87E9:
+        lda     D_8F2A+$4E9,x
+        sta     D_1F03,x
+        dex
+        bpl     @L_87E9
+        lda     D_00A0
+        clc
+        adc     D_00FC
+        adc     #$0B
+        sta     D_1F13
+        jsr     func_865F
+        jmp     @L_8834
+@L_8802:
+        ldx     #$0A
+@L_8804:
+        lda     D_0081
+        bne     @L_880D
+        lda     D_8F2A+$23,x
+        bne     @L_8810
+@L_880D:
+        lda     D_8F2A+$2E,x
+@L_8810:
+        sta     D_1F09,x
+        dex
+        bpl     @L_8804
+        ldx     #$06
+@L_8818:
+        lda     D_8F2A+$501,x
+        sta     D_1F02,x
+        dex
+        bpl     @L_8818
+        ldx     #$11
+@L_8823:
+        lda     D_8F2A+$507,x
+        sta     D_1F15,x
+        dex
+        bpl     @L_8823
+        lda     D_0082
+        clc
+        adc     #$8B
+        sta     D_1F23
+@L_8834:
+        rts
+; clears D_00F8 and wraps D_00A1 back to zero when it has reached 3 or more, then continues in func_60B5
+func_8835:
+        lda     #$00
+        sta     D_00F8
+        ldx     D_00A1
+        cpx     #$03
+        bcc     @L_8841
+        sta     D_00A1
+@L_8841:
+        jmp     func_60B5
+; clears $1F00-$2FFF through func_808A, whose count of $10FF gives $1100 bytes; the range ends with the player and missile pages
+func_8844:
+        lda     #<D_1F00
+        sta     D_0087
+        lda     #>D_1F00
+        sta     D_0088
+        lda     #$FF
+        sta     D_0085
+        lda     #$10
+        sta     D_0086
+        jsr     func_808A
+        rts

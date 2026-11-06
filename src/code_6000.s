@@ -1,5 +1,33 @@
 ; @reference func_6000
-; @reference func_6086
+; Clears zero page $83-$FF, sets the starting values (D_00F7 to $60, as the handler does at @L_6468) and seeds the
+; stick's four edges at D_0550 from the limits at D_6FE9 that func_6F88 holds them to, then falls into func_60B5.
+; The vertical-blank handler jumps here after setting D_0080 to 1: probably the start of a game.
+func_6086:
+        lda     #$00
+        ldx     #$7C
+@L_608A:
+        sta     D_0083,x
+        dex
+        bpl     @L_608A
+        jsr     func_824C
+        lda     #$10
+        sta     D_00FD
+        lda     #$01
+        sta     D_00A9
+        sta     D_008A
+        sta     D_00A1
+        lda     D_0082
+        sta     D_00A0
+        lda     #$04
+        sta     D_009C
+        lda     #$60
+        sta     D_00F7
+        ldx     #$03
+@L_60AC:
+        lda     D_6FE9,x
+        sta     D_0550,x
+        dex
+        bpl     @L_60AC
 ; @reference func_60B5
 ; The deferred vertical-blank handler: the game points VVBLKD here, as it does at func_877A, and both
 ; leave through the BIOS at $FCB2.
@@ -183,7 +211,7 @@ func_63A9:
         jsr     func_82E2
         ldx     #$0A
         stx     D_00C5
-        lda     #$1E
+        lda     #>D_1E00
         sta     D_0091
 @L_6503:
         lda     D_1C00,x
@@ -416,7 +444,7 @@ func_63A9:
         sta     D_0540,y
 @L_66BE:
         ldx     D_0546,y
-        lda     a:D_00BC,y
+        lda     D_00BC,y
         cpy     #$01
         beq     @L_66CD
         jsr     func_85F8
@@ -1602,11 +1630,11 @@ func_63A9:
         cmp     #$80
         beq     @L_6F78
         clc
-        adc     a:D_00DE,y
-        sta     a:D_00DE,y
+        adc     D_00DE,y
+        sta     D_00DE,y
         sta     AUDF1,x
         lda     D_00ED
-        ora     a:D_00EF,y
+        ora     D_00EF,y
         sta     AUDC1,x
         iny
         inx
@@ -1636,4 +1664,61 @@ func_63A9:
 @L_6F82:
         sta     HITCLR
         jmp     $FCB2
-; @reference func_6F88
+; Sets D_00F9 to a direction bit for the frame. With D_0081 set, from the code in D_00FF (four codes, four bits, else 0).
+; Otherwise from the stick's pot shadows at $12 and $11 (PADDL1, PADDL0): each has a low and a high edge in D_0550; a reading past
+; one gives that edge's bit (D_6FE9+4) and drags it to 8 inside the reading, up to its limit in D_6FE9; none passed keeps D_00A7.
+func_6F88:
+        lda     D_0081
+        beq     @L_6FAB
+        lda     D_00FF
+        ldx     #$01
+        cmp     #$1D
+        beq     @L_6FA8
+        ldx     #$02
+        cmp     #$0D
+        beq     @L_6FA8
+        ldx     #$04
+        cmp     #$17
+        beq     @L_6FA8
+        ldx     #$08
+        cmp     #$13
+        beq     @L_6FA8
+        ldx     #$00
+@L_6FA8:
+        stx     D_00F9
+        rts
+@L_6FAB:
+        lda     D_0012
+        ldx     #$00
+@L_6FAF:
+        cmp     D_0550,x
+        bcs     @L_6FC4
+        adc     #$08
+        cmp     D_6FE9,x
+        bcc     @L_6FBE
+        lda     D_6FE9,x
+@L_6FBE:
+        sta     D_0550,x
+        jmp     @L_6FE3
+@L_6FC4:
+        inx
+        cmp     D_0550,x
+        bcc     @L_6FD7
+        sbc     #$08
+        cmp     D_6FE9,x
+        bcs     @L_6FD4
+        lda     D_6FE9,x
+@L_6FD4:
+        jmp     @L_6FBE
+@L_6FD7:
+        inx
+        lda     D_0011
+        cpx     #$03
+        bcc     @L_6FAF
+        lda     D_00A7
+        jmp     @L_6FE6
+@L_6FE3:
+        lda     D_6FE9+4,x
+@L_6FE6:
+        sta     D_00F9
+        rts

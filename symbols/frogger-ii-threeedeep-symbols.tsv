@@ -1,57 +1,57 @@
 name	unit	kind	status	label	evidence
-func_6000	code_6000	function	asm	platform	the cartridge's start vector (GOCART, $BFFE) points at it
-func_6086	code_6000	function	asm	core	called from func_63A9; it touches no audio or display register
+func_6000	code_6000	function	wip	platform	the cartridge's start vector (GOCART, $BFFE) points at it
+func_6086	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
 func_60B5	code_6000	function	asm	platform	it stores to the display register NMIEN at $60BA
 func_63A9	code_6000	function	matched	platform	its address is stored to the interrupt vector VVBLKD
-func_6F88	code_6000	function	asm	core	called from func_63A9; it touches no audio or display register
-func_8018	code_8018	function	asm	core	called from func_6000, func_60B5; it touches no audio or display register
-func_8068	code_8018	function	asm	core	called from func_8018; it touches no audio or display register
-func_808A	code_8018	function	asm	core	called from func_8844; it touches no audio or display register
-func_80A5	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_80D2	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_80FB	code_8018	function	asm	core	called from func_60B5, func_63A9, func_8123; it touches no audio or display register
+func_6F88	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
+func_8018	code_8018	function	matched	core	called from func_6000, func_60B5; it touches no audio or display register
+func_8068	code_8018	function	matched	core	called from func_8018; it touches no audio or display register
+func_808A	code_8018	function	matched	core	called from func_8844; it touches no audio or display register
+func_80A5	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_80D2	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_80FB	code_8018	function	matched	core	called from func_60B5, func_63A9, func_8123; it touches no audio or display register
 func_8123	code_8018	function	asm	core	called from func_60B5; it touches no audio or display register
-func_81A8	code_8018	function	asm	core	called from func_8123; it touches no audio or display register
-func_81B1	code_8018	function	asm	core	called from func_60B5; it touches no audio or display register
-func_81EB	code_8018	function	asm	core	called from func_63A9, func_8123, func_820F; it touches no audio or display register
-func_81FE	code_8018	function	asm	core	called from func_63A9, func_8123, func_81B1; it touches no audio or display register
-func_820F	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_8226	code_8018	function	asm	core	called from func_63A9, func_8302; it touches no audio or display register
-func_824C	code_8018	function	asm	core	called from func_6086, func_60B5, func_8123; it touches no audio or display register
-func_8288	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_82BA	code_8018	function	asm	core	called from func_8302; it touches no audio or display register
-func_82C0	code_8018	function	asm	core	called from func_82BA; it touches no audio or display register
-func_82E2	code_8018	function	asm	core	called from func_63A9, func_82C0; it touches no audio or display register
-func_82F6	code_8018	function	asm	core	called from func_63A9, func_81B1, func_820F; it touches no audio or display register
+func_81A8	code_8018	function	matched	core	called from func_8123; it touches no audio or display register
+func_81B1	code_8018	function	wip	core	called from func_60B5; it touches no audio or display register
+func_81EB	code_8018	function	matched	core	called from func_63A9, func_8123, func_820F; it touches no audio or display register
+func_81FE	code_8018	function	matched	core	called from func_63A9, func_8123, func_81B1; it touches no audio or display register
+func_820F	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_8226	code_8018	function	matched	core	called from func_63A9, func_8302; it touches no audio or display register
+func_824C	code_8018	function	matched	core	called from func_6086, func_60B5, func_8123; it touches no audio or display register
+func_8288	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_82BA	code_8018	function	matched	core	called from func_8302; it touches no audio or display register
+func_82C0	code_8018	function	matched	core	called from func_82BA; it touches no audio or display register
+func_82E2	code_8018	function	matched	core	called from func_63A9, func_82C0; it touches no audio or display register
+func_82F6	code_8018	function	matched	core	called from func_63A9, func_81B1, func_820F; it touches no audio or display register
 func_8302	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_83A8	code_8018	function	asm	core	called from func_60B5; it touches no audio or display register
-func_83F8	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_842B	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_845A	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_847F	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_84AC	code_8018	function	asm	audio	it stores to POKEY's AUDC1 at $84C8
-func_853D	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_858D	code_8018	function	asm	core	called from func_63A9, func_8302; it touches no audio or display register
-func_85E0	code_8018	function	asm	core	called from func_85F8, func_860D, func_8622; it touches no audio or display register
-func_85F8	code_8018	function	asm	core	called from func_63A9, func_842B, func_8637; it touches no audio or display register
-func_860D	code_8018	function	asm	core	called from func_63A9, func_842B, func_866E; it touches no audio or display register
-func_8622	code_8018	function	asm	core	called from func_871C; it touches no audio or display register
-func_8637	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_865F	code_8018	function	asm	core	called from func_8302, func_87D8; it touches no audio or display register
-func_866E	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_86A9	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_86B6	code_8018	function	asm	core	called from func_86B7; it touches no audio or display register
-func_86B7	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_86EA	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_86FC	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
+func_83A8	code_8018	function	matched	core	called from func_60B5; it touches no audio or display register
+func_83F8	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_842B	code_8018	function	wip	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_845A	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_847F	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_84AC	code_8018	function	matched	audio	it stores to POKEY's AUDC1 at $84C8
+func_853D	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_858D	code_8018	function	matched	core	called from func_63A9, func_8302; it touches no audio or display register
+func_85E0	code_8018	function	matched	core	called from func_85F8, func_860D, func_8622; it touches no audio or display register
+func_85F8	code_8018	function	matched	core	called from func_63A9, func_842B, func_8637; it touches no audio or display register
+func_860D	code_8018	function	matched	core	called from func_63A9, func_842B, func_866E; it touches no audio or display register
+func_8622	code_8018	function	matched	core	called from func_871C; it touches no audio or display register
+func_8637	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_865F	code_8018	function	matched	core	called from func_8302, func_87D8; it touches no audio or display register
+func_866E	code_8018	function	wip	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_86A9	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_86B6	code_8018	function	matched	core	called from func_86B7; it touches no audio or display register
+func_86B7	code_8018	function	wip	core	called from func_63A9; it touches no audio or display register
+func_86EA	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_86FC	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
 func_871C	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_875A	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_877A	code_8018	function	asm	platform	its address is stored to the interrupt vector VVBLKD
-func_8791	code_8018	function	asm	audio	it stores to POKEY's AUDC3 at $879D
-func_87D8	code_8018	function	asm	core	called from func_60B5, func_63A9; it touches no audio or display register
-func_8835	code_8018	function	asm	core	called from func_63A9; it touches no audio or display register
-func_8844	code_8018	function	asm	core	called from func_60B5; it touches no audio or display register
-func_8D33	code_8D33	function	asm	platform	its address is stored to the interrupt vector VDSLST
-func_8DEE	code_8D33	function	asm	platform	its address is stored to the interrupt vector VDSLST
-func_8E9A	code_8D33	function	asm	platform	its address is stored to the interrupt vector VDSLST
-func_8F17	code_8D33	function	asm	platform	its address is stored to the interrupt vector VKYBDI
+func_875A	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_877A	code_8018	function	matched	platform	its address is stored to the interrupt vector VVBLKD
+func_8791	code_8018	function	matched	audio	it stores to POKEY's AUDC3 at $879D
+func_87D8	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_8835	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
+func_8844	code_8018	function	matched	core	called from func_60B5; it touches no audio or display register
+func_8D33	code_8D33	function	matched	platform	its address is stored to the interrupt vector VDSLST
+func_8DEE	code_8D33	function	matched	platform	its address is stored to the interrupt vector VDSLST
+func_8E9A	code_8D33	function	matched	platform	its address is stored to the interrupt vector VDSLST
+func_8F17	code_8D33	function	matched	platform	its address is stored to the interrupt vector VKYBDI
