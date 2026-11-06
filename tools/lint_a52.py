@@ -5,11 +5,13 @@
 
 Errors: syntax-error (a line a52asm does not read: an unknown instruction or directive, an operand it cannot parse),
 draft-unreviewed (the line `; draft: <fn> (disassembly, unreviewed)` prepare puts above a draft's label: the operator removes
-it once the text is reviewed), process-comment (a `;` note naming the pipeline: a run, an attempt, a score, a tool, a script,
-a knowledge file, or saying `matched`), trace-leftover (a `.out`, `.warning` or `.error` directive, which prints while
-assembling and is no part of the original), fake-body-unexplained (a `!FAKE` note without what the author would have
-written), placeholder-left (TODO, FIXME, XXX or ??? in a note). Advisories: fake-body, numeric-address (an absolute operand
-written as a four-digit number: a register mirror, the BIOS, or an address still to name), bytes-in-code (four or more
+it once the text is reviewed), process-comment (a `;` note naming the pipeline: a run, an attempt, a match score, a tool, a
+script, a knowledge file, or saying `matched`; the game's own scoring passes), trace-leftover (a `.out`, `.warning` or `.error`
+directive, which prints while assembling and is no part of the original), incbin-in-source (an `.incbin`, or an `.include` of
+anything but a header under include/: the original's bytes are no source), fake-body-unexplained (a `!FAKE` note without what
+the author would have written), placeholder-left (TODO, FIXME, XXX or ??? in a note). Advisories: fake-body,
+numeric-address (an absolute operand written as a four-digit number: a register mirror, the BIOS, or an address still to
+name), bytes-in-code (four or more
 `.byte` lines in a row inside a function: code the trace did not reach, or a table to name), long-function (more than 200
 instructions). Without FILES: every src/**/*.s under the repository (or the current folder). Exit 0 no error, 1 an error,
 2 usage. The same file is the public tree's tools/lint_a52.py (it needs a52asm.py beside it, nothing else).
@@ -25,8 +27,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import a52asm as asm  # noqa: E402
 
-PROCESS = re.compile(r"\b(run \d{4}-\d{2}-\d{2}|attempt[- ]\d+|score \d|matched\b|normali[sz]ers?\b|friction|F-\d+\b|K\d-|"
+# a score is the pipeline's in its own forms only: 100, a decimal or a percentage after `score`, not followed by points, per,
+# for or each. The game's own scoring is a note's business (`score 10 per dot`: remediation-107, pack-atari#7)
+PROCESS = re.compile(r"\b(run \d{4}-\d{2}-\d{2}|attempt[- ]\d+|matched\b|normali[sz]ers?\b|friction|F-\d+\b|K\d-|"
+                     r"scor(?:e|ed)\s*(?:at\s+)?[:=]?\s*(?:100(?:\.0+)?|\d{1,2}\.\d+|\d{1,3}(?:\.\d+)?\s?%)(?![\d.])"
+                     r"(?!\s*(?:points?|pts|per|for|each)\b)|"
                      r"a52asm|a52dis|compile\.py|ledger\.py|lint_a52|batch lane|remediation|disassembler output)", re.I)
+# the original's bytes taken into the source: a function written as `.incbin "orig/…"` assembles to its bytes with no source
+# at all (remediation-107, pack-atari#3); the headers under include/ are the only file a source includes
+INCLUDE_OK = re.compile(r'^\s*"include/[\w.-]+\.inc"\s*$')
 PLACEHOLDER = re.compile(r"\b(TODO|FIXME|XXX)\b|\?\?\?")
 DRAFT = re.compile(r"^\s*;\s*draft:\s*\S+\s*\(disassembly, unreviewed\)")
 DIRECTIVES = {".setcpu", ".org", ".byte", ".byt", ".word", ".addr", ".dbyt", ".lobytes", ".hibytes", ".res", ".incbin", ".include",
@@ -99,6 +108,10 @@ def lint_text(path, text):
             out.append(finding(path, i, "trace-leftover", "error", raw))
             continue
         if op.startswith("."):
+            if op == ".incbin" or (op == ".include" and not INCLUDE_OK.match(rest or "")):
+                out.append(finding(path, i, "incbin-in-source", "error", raw))
+                byte_run = 0
+                continue
             if op not in DIRECTIVES:
                 out.append(finding(path, i, "syntax-error", "error", f"a directive the pack does not assemble: {raw}"))
             byte_run = byte_run + 1 if op in (".byte", ".byt") else 0
