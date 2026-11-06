@@ -28,7 +28,395 @@ func_6086:
         sta     D_0550,x
         dex
         bpl     @L_60AC
-; @reference func_60B5
+; builds screen D_00A1, entry D_00A0, behind a blank display: 8-byte blocks to the listed addresses (probably character shapes), the rows
+; at D_1C00, the pieces drawn into the $2000 map, then each screen's VDSLST and extras; shows the display list at $1E00, gives VVBLKD to
+; func_63A9 and loops on D_00E9. Restarts arrive by jmp, func_63A9's inside the interrupt, hence the stack reset here and the cli below.
+func_60B5:
+        ldx     #$FF
+        txs
+        lda     #$00
+        sta     NMIEN
+        ldx     #$07
+@L_60BF:
+        sta     HPOSP0,x
+        dex
+        bpl     @L_60BF
+        lda     #<(D_8F2A+$106B)      ; one JVB to the RAM func_8844 clears: a blank screen
+        sta     D_0005
+        lda     #>(D_8F2A+$106B)
+        sta     D_0006
+        lda     #<func_877A
+        sta     VVBLKD
+        lda     #>func_877A
+        sta     VVBLKD+1
+        lda     #$C0
+        sta     NMIEN
+        jsr     func_8844
+        jsr     func_8018
+        lda     #$00
+        ldy     #$1F
+@L_60E6:
+        sta     D_0500,y
+        sta     D_1C00,y
+        dey
+        bpl     @L_60E6
+        sta     D_00C9
+        sta     D_00F9
+        sta     D_00FF
+        sta     D_00A7
+        sta     D_00AA
+        sta     D_00EB
+        sta     D_00EC
+        lda     D_00A1
+        tax
+        lda     D_8F2A+$865,x
+        sta     D_00B8
+        txa
+        asl     a
+        tax
+        lda     D_8F2A+$859,x
+        sta     D_0090
+        lda     D_8F2A+$85A,x
+        sta     D_0091
+        lda     D_8F2A+$85F,x
+        sta     D_00C0
+        lda     D_8F2A+$860,x
+        sta     D_00C1
+        ldx     #$00
+@L_611E:
+        txa
+        tay
+        lda     (D_00C0),y
+        sta     D_0094
+        iny
+        lda     (D_00C0),y
+        sta     D_0095
+        tya
+        tax
+        ldy     #$07
+@L_612D:
+        lda     (D_0090),y
+        sta     (D_0094),y
+        dey
+        bpl     @L_612D
+        lda     D_0090
+        clc
+        adc     #$08
+        sta     D_0090
+        lda     D_0091
+        adc     #$00
+        sta     D_0091
+        inx
+        cpx     D_00B8
+        bcc     @L_611E
+        lda     D_00A1
+        asl     a
+        tax
+        lda     D_8F2A+$543,x
+        sta     D_00C0
+        lda     D_8F2A+$544,x
+        sta     D_00C1
+        lda     D_00A0
+        asl     a
+        tay
+        lda     (D_00C0),y
+        sta     D_0083
+        iny
+        lda     (D_00C0),y
+        sta     D_0084
+        ldy     #$0A
+@L_6163:
+        lda     (D_0083),y
+        beq     @L_616D
+        clc
+        adc     D_00FC
+        sta     D_1C00,y
+@L_616D:
+        dey
+        bpl     @L_6163
+        lda     RANDOM
+        and     #$1F
+        sta     D_00C5
+        clc
+        adc     D_1E19
+        sta     D_1E19
+        lda     D_1E1C
+        clc
+        adc     D_00C5
+        sta     D_1E1C
+        lda     D_00A1
+        asl     a
+        tax
+        lda     D_8F2A+$F82,x
+        sta     D_00C3
+        lda     D_8F2A+$F83,x
+        sta     D_00C4
+        lda     D_8F2A+$519,x
+        sta     D_00C0
+        lda     D_8F2A+$51A,x
+        sta     D_00C1
+        lda     D_00A0
+        asl     a
+        tay
+        lda     (D_00C0),y
+        sta     D_0083
+        iny
+        lda     (D_00C0),y
+        sta     D_0084
+@L_61AC:
+        ldy     #$00
+        lda     (D_0083),y
+        sta     D_0085
+        inc     D_0083
+        lda     (D_0083),y
+        bne     @L_61BB
+        jmp     @L_626C
+@L_61BB:
+        sta     D_0086
+        inc     D_0083
+        lda     (D_0085),y
+        and     #$0F
+        sta     D_00B5
+        lda     (D_0085),y
+        lsr     a
+        lsr     a
+        lsr     a
+        lsr     a
+        sta     D_00B4
+        inc     D_0085
+@L_61CF:
+        ldx     D_00B5
+        ldy     #$00
+        lda     D_0085
+        sta     D_00B6
+        lda     D_0086
+        sta     D_00B7
+        lda     (D_0083),y
+        sta     D_00B0
+        inc     D_0083
+        lda     (D_0083),y
+        bne     @L_61EA
+        inc     D_0083
+        jmp     @L_61AC
+@L_61EA:
+        sta     D_00B1
+        inc     D_0083
+        lda     (D_0083),y
+        sta     D_00B8
+        inc     D_0083
+        lda     (D_0083),y
+        sta     D_00B9
+        inc     D_0083
+        jmp     @L_6248
+@L_61FD:
+        dex
+        bpl     @L_622C
+        dec     D_00B8
+        bmi     @L_61CF
+        lda     D_00B0
+        sec
+        sbc     #$60
+        sta     D_00B0
+        lda     D_00B1
+        sbc     #$00
+        sta     D_00B1
+        lda     D_00B0
+        clc
+        adc     D_00B9
+        sta     D_00B0
+        lda     #$00
+        tay
+        adc     D_00B1
+        sta     D_00B1
+        lda     D_0085
+        sta     D_00B6
+        lda     D_0086
+        sta     D_00B7
+        ldx     D_00B5
+        jmp     @L_6248
+@L_622C:
+        lda     D_00B0
+        clc
+        adc     #$60
+        sta     D_00B0
+        lda     D_00B1
+        adc     #$00
+        sta     D_00B1
+        lda     D_00B6
+        clc
+        adc     #$01
+        adc     D_00B4
+        sta     D_00B6
+        lda     D_00B7
+        adc     #$00
+        sta     D_00B7
+@L_6248:
+        lda     D_00B0
+        clc
+        adc     #$30
+        sta     D_00B2
+        lda     D_00B1
+        adc     #$00
+        sta     D_00B3
+        ldy     #$00
+@L_6257:
+        lda     (D_00B6),y
+        sta     (D_00B0),y
+        lda     D_00B5
+        beq     @L_6263
+        lda     (D_00B6),y
+        sta     (D_00B2),y
+@L_6263:
+        iny
+        cpy     D_00B4
+        bcc     @L_6257
+        beq     @L_6257
+        bne     @L_61FD
+@L_626C:
+        jsr     func_87D8
+        jsr     func_824C
+        ldy     D_00A1
+        ldx     #$FF
+        stx     D_00C5
+        lda     D_0098,y
+        sta     D_00C6
+@L_627D:
+        ldx     D_00C5
+        inx
+        cpx     #$03
+        bcs     @L_6292
+        stx     D_00C5
+        lda     D_00C6
+        lsr     a
+        sta     D_00C6
+        bcc     @L_627D
+        jsr     func_83A8
+        beq     @L_627D               ; func_83A8 returns A = 0
+@L_6292:
+        jsr     func_80FB
+        jsr     func_81B1
+        lda     D_00A1
+        bne     @L_629F
+        jmp     @L_6330
+@L_629F:
+        cmp     #$01
+        beq     @L_62C8
+        lda     #<func_8DEE
+        sta     VDSLST
+        lda     #>func_8DEE
+        sta     VDSLST+1
+        lda     #>$2660
+        sta     D_00E1
+        lda     #<$2660
+        sta     D_00E0
+        ldy     #$00
+        sty     D_054C
+        jsr     func_866E
+        ldy     #$01
+        jsr     func_866E
+        jsr     func_871C
+        jmp     @L_636E
+@L_62C8:
+        lda     #<func_8E9A
+        sta     VDSLST
+        lda     #>func_8E9A
+        sta     VDSLST+1
+        ldy     #$15
+@L_62D4:
+        lda     D_8858+$2FE,y
+        sta     D_3001,y
+        sta     D_3017,y
+        sta     D_302D,y
+        lda     D_8858+$314,y
+        sta     D_3081,y
+        sta     D_3097,y
+        sta     D_30AD,y
+        dey
+        bpl     @L_62D4
+        jsr     func_845A
+        lda     D_052C
+        sta     D_052E
+        sta     HPOSP2
+        lda     #$00
+        sta     D_0523
+        sta     D_0524
+        sta     SIZEM
+        sta     D_00FA
+        lda     #$A8
+        sta     D_052D
+        lda     RANDOM
+        and     #$7F
+        sta     D_008D
+        lda     #$70
+        sta     D_00AE
+        jsr     func_847F
+        lda     D_00A0
+        sta     D_00BE
+        cmp     #$02
+        bcc     @L_6326
+        lda     RANDOM
+@L_6326:
+        sta     D_00F6
+        lda     #$EA
+        sta     D_000F
+        sta     D_000B
+        bne     @L_636E               ; always: A is $EA
+@L_6330:
+        lda     #<func_8D33
+        sta     VDSLST
+        lda     #>func_8D33
+        sta     VDSLST+1
+        jsr     func_842B
+        lda     RANDOM
+        sta     D_00CA
+        lda     RANDOM
+        sta     D_0536
+        ldx     #$00
+        stx     D_00C2
+        stx     D_053A
+        stx     D_0535
+        stx     D_0537
+        stx     D_00AB
+        stx     SIZEM
+        dex
+        stx     D_0534
+        jsr     func_875A
+        lda     #$96
+        sta     D_0538
+        sta     D_000F
+        lda     #$0E
+        sta     D_000A
+        sta     D_000B
+@L_636E:
+        lda     #$00
+        sta     NMIEN
+        lda     #<D_1E00
+        sta     D_0005
+        lda     #>D_1E00
+        sta     D_0006
+        lda     #<func_63A9
+        sta     VVBLKD
+        lda     #>func_63A9
+        sta     VVBLKD+1
+        lda     #$C0
+        sta     NMIEN
+        lda     D_008C
+        beq     @L_6397
+        lda     #$10
+        jsr     func_84AC
+        lda     #$00
+        sta     D_008C
+@L_6397:
+        cli
+@L_6398:
+        lda     D_00E9
+        beq     @L_63A6
+        jsr     func_8123
+        lda     #$00
+        sta     D_00E9
+        sta     HITCLR
+@L_63A6:
+        jmp     @L_6398
 ; The deferred vertical-blank handler: the game points VVBLKD here, as it does at func_877A, and both
 ; leave through the BIOS at $FCB2.
 func_63A9:

@@ -182,7 +182,38 @@ func_81A8:
         dey
         bne     @L_81AA
         rts
-; @reference func_81B1
+; clears the two player rows and D_00EA, D_00C2, D_00A8; returns at once when D_0080 is zero, else takes entry D_00A1's row index into
+; D_00E4 (and that plus one, the carry assumed clear, into D_00A6), D_0008/D_0009 and the x position D_00E3 from the tables in D_8F2A,
+; places the players, sets the two pointers, and runs on into func_81EB, which copies the 22 rows behind them
+func_81B1:
+        jsr     func_81FE
+        lda     #$00
+        sta     D_00EA
+        sta     D_00C2
+        sta     D_00A8
+        lda     D_0080
+        bne     @L_81C1
+        rts
+@L_81C1:
+        ldx     D_00A1
+        lda     D_8F2A+$3CC,x
+        sta     D_00E4
+        adc     #$01
+        sta     D_00A6
+        lda     D_8F2A+$1068,x
+        sta     D_0008
+        sta     D_0009
+        lda     D_8F2A+$3CF,x
+        sta     D_00E3
+        jsr     func_82F6
+        lda     #<(D_8858+$267)
+        sta     D_0096
+        lda     #>(D_8858+$267)
+        sta     D_0097
+        lda     #<$3152
+        sta     D_008E
+        lda     #>$3152
+        sta     D_008F
 ; copies the 22 bytes behind the pointers in D_0096 and D_008E, last byte first, to the player 0 and player 1 pages, upward from
 ; the index in D_00E4
 func_81EB:

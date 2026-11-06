@@ -1,7 +1,7 @@
 name	unit	kind	status	label	evidence
 func_6000	code_6000	function	wip	platform	the cartridge's start vector (GOCART, $BFFE) points at it
 func_6086	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
-func_60B5	code_6000	function	asm	platform	it stores to the display register NMIEN at $60BA
+func_60B5	code_6000	function	matched	platform	it stores to the display register NMIEN at $60BA
 func_63A9	code_6000	function	matched	platform	its address is stored to the interrupt vector VVBLKD
 func_6F88	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
 func_8018	code_8018	function	matched	core	called from func_6000, func_60B5; it touches no audio or display register
@@ -12,7 +12,7 @@ func_80D2	code_8018	function	matched	core	called from func_63A9; it touches no a
 func_80FB	code_8018	function	matched	core	called from func_60B5, func_63A9, func_8123; it touches no audio or display register
 func_8123	code_8018	function	asm	core	called from func_60B5; it touches no audio or display register
 func_81A8	code_8018	function	matched	core	called from func_8123; it touches no audio or display register
-func_81B1	code_8018	function	wip	core	called from func_60B5; it touches no audio or display register
+func_81B1	code_8018	function	matched	core	called from func_60B5; it touches no audio or display register
 func_81EB	code_8018	function	matched	core	called from func_63A9, func_8123, func_820F; it touches no audio or display register
 func_81FE	code_8018	function	matched	core	called from func_63A9, func_8123, func_81B1; it touches no audio or display register
 func_820F	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
