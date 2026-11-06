@@ -32,7 +32,8 @@ DRAFT = re.compile(r"^\s*;\s*draft:\s*\S+\s*\(disassembly, unreviewed\)")
 DIRECTIVES = {".setcpu", ".org", ".byte", ".byt", ".word", ".addr", ".dbyt", ".lobytes", ".hibytes", ".res", ".incbin", ".include",
               ".assert", ".segment"}
 TRACE = {".out", ".warning", ".error"}
-NUMERIC = re.compile(r"(?<![#\w<>])\$[0-9A-Fa-f]{4}\b")
+# a number standing for an address, bare or as an immediate's byte (`#>$2660`); a label plus an offset is a name (`D_8F2A+$1068`)
+NUMERIC = re.compile(r"(?<![\w+\-])\$[0-9A-Fa-f]{4}\b(?!\s*[+\-]\s*[A-Za-z_])")
 
 
 def finding(path, line, rule, level, text):
