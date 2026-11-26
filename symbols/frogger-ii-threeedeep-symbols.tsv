@@ -1,7 +1,7 @@
 name	unit	kind	status	label	evidence
 func_6000	code_6000	function	matched	platform	the cartridge's start vector (GOCART, $BFFE) points at it
 func_6086	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
-func_60B5	code_6000	function	matched	platform	it stores to the display register NMIEN at $60BA
+func_60B5	code_6000	function	matched	platform	it stores to the display register HPOSP0 at $60BF
 func_63A9	code_6000	function	matched	platform	its address is stored to the interrupt vector VVBLKD
 func_6F88	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
 func_8018	code_8018	function	matched	core	called from func_6000, func_60B5; it touches no audio or display register
@@ -22,7 +22,7 @@ func_8288	code_8018	function	matched	core	called from func_63A9; it touches no a
 func_82BA	code_8018	function	matched	core	called from func_8302; it touches no audio or display register
 func_82C0	code_8018	function	matched	core	called from func_82BA; it touches no audio or display register
 func_82E2	code_8018	function	matched	core	called from func_63A9, func_82C0; it touches no audio or display register
-func_82F6	code_8018	function	matched	core	called from func_63A9, func_81B1, func_820F; it touches no audio or display register
+func_82F6	code_8018	function	matched	platform	it stores to the display register HPOSP0 at $82F8
 func_8302	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
 func_83A8	code_8018	function	matched	core	called from func_60B5; it touches no audio or display register
 func_83F8	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
@@ -38,13 +38,13 @@ func_860D	code_8018	function	matched	core	called from func_63A9, func_842B, func
 func_8622	code_8018	function	matched	core	called from func_871C; it touches no audio or display register
 func_8637	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
 func_865F	code_8018	function	matched	core	called from func_8302, func_87D8; it touches no audio or display register
-func_866E	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_866E	code_8018	function	matched	platform	it stores to the display register HPOSP2 at $8685
 func_86A9	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
 func_86B6	code_8018	function	matched	core	called from func_86B7; it touches no audio or display register
 func_86B7	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
 func_86EA	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
 func_86FC	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
-func_871C	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
+func_871C	code_8018	function	matched	platform	it stores to the display register SIZEM at $872D
 func_875A	code_8018	function	matched	core	called from func_60B5, func_63A9; it touches no audio or display register
 func_877A	code_8018	function	matched	platform	its address is stored to the interrupt vector VVBLKD
 func_8791	code_8018	function	matched	audio	it stores to POKEY's AUDC3 at $879D
