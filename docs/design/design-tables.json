@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "levels": {
+    "label": "Level",
+    "order": [],
+    "exclude": [],
+    "display": {}
+  },
+  "groups": {},
+  "beat": {
+    "columns": []
+  },
+  "pacing": {
+    "title": "Placed instances per level",
+    "y_label": "Instances",
+    "group": null,
+    "axis": {}
+  },
+  "schedule": {
+    "columns": []
+  },
+  "elements": {
+    "rows": []
+  },
+  "seeds": {
+    "cell": 1,
+    "columns": [],
+    "idea": {}
+  }
+}

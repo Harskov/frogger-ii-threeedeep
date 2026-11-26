@@ -1,0 +1,14 @@
+{
+  "letters": "$1B",
+  "digits": "$0A",
+  "space": "$00",
+  "evidence": {
+    "at": "$8F4D",
+    "text": "JOYSTICK   KEYPAD",
+    "read_by": [
+      "func_87D8"
+    ]
+  },
+  "why": "under A = $1B the operands read JOYSTICK, KEYPAD ($8F4D, $8F58, func_87D8) and SUPER ($91FA); func_8123 copies GAME OVER from $9FF1; digits: func_824C and func_8288 write each decimal nibble plus $0A; space: $00, the blank between JOYSTICK and KEYPAD",
+  "written": "2026-11-26T09:11:21Z"
+}

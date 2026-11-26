@@ -35,10 +35,10 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 | M4 Core | done | 43/43 core functions matched; FORMATS.md present |
 | M5 Gameplay | done | 0/0 gameplay functions matched (no function carries the label) |
 | M6 Complete | done | 56/56 game functions matched; check ok=True |
-| M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-11-26T08:48:28Z) |
+| M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-11-26T09:34:05Z) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
 | M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
-| M10 Designed | current | no design document yet |
+| M10 Designed | done | GAME-DESIGN-DOCUMENT.md Final; gdd.py check ok=True; coverage current |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
 
@@ -70,7 +70,7 @@ maintainer's tooling does with a merged pull request.
 ## Layout
 
 `src/` the source in the layout the toolchain consumes (one file per unit; a function not yet accepted is a reference
-line) · `docs/` the architecture, the subsystem pages, the code map and `NAMES.md` (every name and its evidence) · `config/atari5200-ca65/` the toolchain pin and the
+line) · `docs/` the architecture, the subsystem pages, the code map and `NAMES.md` (every name and its evidence), and the [game design document](docs/design/GAME-DESIGN-DOCUMENT.md) · `config/atari5200-ca65/` the toolchain pin and the
 checksum · `symbols/` the symbol map with its evidence · `tools/` the contributor copies of the lint and the check ·
 `progress/report.json` the progress report.
 

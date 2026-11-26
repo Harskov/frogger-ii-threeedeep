@@ -41,11 +41,10 @@ because every change of screen reaches it by `jmp`, several of them from inside 
 Nearly all the work happens in the deferred vertical-blank handler `func_63A9` (3,039 bytes), once per frame:
 
 - the fixed colours and character base (CHBASE $18), and a step of the two-voice tune (`func_8791`);
-- the tally `D_00E8`: while it runs, it moves the counter `D_00EB`/`D_00EC` into the count at `D_009D` (`func_8226`),
-  then counts the timer `D_00F7` down at two points a unit; at its end, when `D_009B` equals the entry's figure at
-  `D_8F2A`+$105E, it clears the slots and advances `D_00A0` (up to 5, then `D_00FC` up to 3); either way it rebuilds
-  screen 1. The reading "the end of a round: bonus and time into the score, then the next level" fits the code,
-  unverified;
+- the tally `D_00E8`, which `func_8302` starts each time a slot is filled: while it runs, it moves the counter
+  `D_00EB`/`D_00EC` into the count at `D_009D` (`func_8226`), then counts the timer `D_00F7` down at two points a unit;
+  at its end, when `D_009B` equals the entry's figure at `D_8F2A`+$105E, it clears the slots and advances `D_00A0` (up
+  to 5, then `D_00FC` up to 3); either way it rebuilds screen 1 with the timer at $60;
 - every fourth frame, the 25 colours behind the pointer `D_00C3` copied to `D_0480`, which the display list
   interrupts load band by band;
 - the scrolling: each of the eleven rows with a nonzero speed in `D_1C00` (bit 7 the direction) adds it to its
