@@ -1,0 +1,36 @@
+# audio
+
+POKEY's four channels, shared by two players: a tune on channels 3 and 4 and sound effects on channels 1 and 2. Two
+functions carry the `audio` label; the effects' sequencer itself is the end of the vertical-blank handler `func_63A9`,
+which carries the `platform` label.
+
+## Functions
+
+- `func_8791`: the tune. While `D_008A` is set, every eighth tick of `D_00E2` it takes the next byte of the list at
+  `D_8F2A`+$49: the low nibble picks channel 3's pitch and the high nibble channel 4's (a negative byte silences channel
+  4), both from tables in `D_8F2A`. A zero byte ends the list, clears `D_008A` and silences both channels. It is called
+  every frame by both vertical-blank handlers (`func_63A9`, `func_877A`). That this is the game's music is the natural
+  reading of a two-voice note list, unverified.
+- `func_84AC`: starts sound entry A on channels 1 and 2. An entry already playing (`D_00CB`) keeps the channels unless
+  A is higher than its number in `D_00CC`. It silences channels 1 and 2, reads the entry's header from the table at
+  `D_8858`+$78 into `D_00CD`-`D_00CF`, `D_00ED` and `D_00EF` (one byte per channel, `D_00CE` of them), takes the step
+  pointer `D_00D6` from `D_8F2A`+$106E, and silences channels 3 and 4.
+  Outside a game (`D_0080` clear) it only stores A in `D_00F1`. Its callers pass entries $00 to $12: `func_63A9` most
+  of them ($08 while the timer is below $14, $0D and $0E during the tally), `func_60B5` $10, `func_8123` $0C,
+  `func_8226` $11, `func_8302` $0F, `func_83F8` $02, `func_842B` $0B and `func_858D` $12 and $07. Which sound each
+  entry is, the code does not say.
+
+## The effects' sequencer
+
+At the end of every frame `func_63A9` steps the entry `func_84AC` started: every `D_00CD` frames it reads the next
+control byte through `D_00D6` (the channels' distortion and volume, with `D_00EF`) and, for each of the entry's
+`D_00CE` channels, adds the next data byte to the channel's frequency in `D_00DE` and writes AUDF1 or AUDF2. A data
+byte of $80 ends the entry and silences channels 1 and 2.
+
+## Evidence
+
+- The labels: `func_8791` stores to POKEY's AUDC3, AUDC4, AUDF3 and AUDF4, and `func_84AC` to AUDC1 at $84C8
+  (`docs/functions.tsv`).
+- The entry numbers: the value loaded before each call of `func_84AC` in `src/code_6000.s` and `src/code_8018.s`
+  (`func_858D` reaches it by `jmp` with $07).
+- The sequencer: `func_63A9` from `@L_6F28` to its `jmp $FCB2` (`src/code_6000.s`).
