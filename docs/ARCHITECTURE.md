@@ -48,7 +48,7 @@ source has six, beside the fall from `func_6086` into it:
 |---|---|---|---|
 | 1 | 0 | on row 0, the character under the figure is neither blank nor a free berth | `func_8302` |
 | 0 | 1 | the countdown `D_00A3` ends with `D_00F5` clear. It starts at $15 when the figure on row 0 is not on a free berth, when on a lower row it touches no playfield and missiles 0 and 1 touch no player, and on row 5 while `D_0535` is 2 | `func_63A9`, `@L_6D87` and `@L_69A5` |
-| 0 | 2 | the countdown ends with `D_00F5` set: on row 6 the figure touched player 2 or 3 while `D_00C2` was clear, which starts it at $40 | `func_63A9`, `@L_6D60` and `@L_6993` |
+| 0 | 2 | the countdown ends with `D_00F5` set: on row 6 the figure touched player 2 or 3 while `D_00C2` was clear, which starts it at $40. The code runs on into `@L_6D72`, which sets it again to $15 when the figure touches no playfield and missiles 0 and 1 touch no player | `func_63A9`, `@L_6D60` and `@L_6993` |
 | 2 | 0 or 1 | the figure reaches row $0A: 0 when it touches playfield there, else 1 | `func_63A9`, `@L_6C49` |
 | any | 1 | the tally after a filled berth ends, with the clock back at $60 | `func_63A9`, `@L_6468` |
 | any | 1 | a try is lost with one or more in reserve | `func_8123` |

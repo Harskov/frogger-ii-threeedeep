@@ -84,8 +84,9 @@ of the sixteen shape pointers at $8D03, entries $0B and $0C, point into the mirr
   | +$507 | 18 | KEY, character $35 and LEVEL | `func_87D8`, `D_1F15`, in the demo |
   | +$10C7 | 9 | GAME OVER | `func_8123`, `D_1F38` |
 - Graphics: players 0 to 3 at $2C00-$2F00 and the missiles at $2B00 (PMBASE $28, single-line, `func_6000`). The
-  two-player figure is 22 rows; its right half is the left half mirrored through the bit-reversal table at `D_3000`
-  (`func_6000`). The objects' shapes are copied last byte first (`func_85F8`, `func_860D`, `func_8622`).
+  two-player figure is 22 rows. Its right halves are the left halves mirrored through the bit-reversal table at `D_3000`
+  (`func_6000`): a frame that faces up or down pairs a left half with its own mirror, a frame that faces left or right
+  with the mirror of another (the pointer tables at `D_8858`+$48B and +$49B, `func_63A9`). The objects' shapes are copied last byte first (`func_85F8`, `func_860D`, `func_8622`).
 
 ## Evidence
 
