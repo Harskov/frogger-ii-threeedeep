@@ -9,24 +9,29 @@ does not settle it, marked as a guess.
 
 **Game flow.** `func_6086` sets up a new game and runs into `func_60B5`; the vertical blank enters it when key code
 $09 or $19 sets `D_0080`. `func_8123`, called by the idle loop of `func_60B5` when `D_00E9` is set, plays a three-frame
-figure (pausing with the busy-wait `func_81A8`), takes one from `D_009C` and either rebuilds screen 1 or ends the game.
-`func_8835` wraps the screen number `D_00A1` at 3 for the demo and rebuilds.
+figure (pausing with the busy-wait `func_81A8`), takes one from the tries in reserve `D_009C` and either rebuilds screen
+1 or ends the game. `func_8835` wraps the screen number `D_00A1` at 3 for the demo and rebuilds. The changes of screen
+are tabled on the [architecture](ARCHITECTURE.md#screen-changes) page.
 
 **Block copies.** `func_8018` runs the block-copy list for entry `D_00A1` from the three word tables at `D_8000`,
 copying each entry with `func_8068`; `func_808A` clears a block, and `func_8844` uses it to clear $1F00-$2FFF before a
 screen is built.
 
-**Rows and the map.** The playfield is eleven rows, each two display lines of a 48-byte window into the map at $2000.
-`func_80A5` and `func_80D2` step one line's scan address in the display list at `D_1E00` up or down by one byte within
-its window, the coarse step of a row's scroll. `func_82E2` gives the player's row `D_00A2` from its y `D_00E4`;
-`func_82C0` points `D_0092` at that row's line and returns the column for the x `D_00E3`; `func_82BA` returns the
-character there. `func_853D` snaps `D_00E3` to the nearest column holding code $27 on the player's row; `func_858D`
-clears that place, counts `D_053A`, adds 25 to the counter `D_00EB`/`D_00EC` (15 more at the entry's figure from
-`D_8F2A`+$1D0) and starts a sound.
+**Rows and the map.** The playfield is eleven rows of two display lines each. The 22 lines start $60 bytes apart in the
+map at $2000 and each scrolls through a 48-byte window: `func_80A5` and `func_80D2` step one line's scan address in the
+display list at `D_1E00` up or down by one byte within its window, the coarse step of a row's scroll. A line shows 48
+bytes from its scan address, so what scrolls is stored twice, $30 apart, in the line's $60 bytes. `func_82E2` gives the
+player's row `D_00A2` from its y `D_00E4`; `func_82C0` points `D_0092` at that row's line and returns the column for the
+x `D_00E3`; `func_82BA` returns the character there. `func_853D` snaps `D_00E3` to the nearest column holding code $27
+on the player's row; `func_858D` clears that place on both of the row's lines, counts `D_053A`, adds 25 to the bonus
+`D_00EB`/`D_00EC` and starts a sound. When the count reaches the level's figure at `D_8F2A`+$1D0 (18 while `D_00A0` is 0
+to 2, 21 from 3) it adds 1500 more and writes SUPER before the word BONUS.
 
-**Slots.** `func_8302` tests the character under the player on row 0: inside one of the screen's three position
-ranges it fills that slot (a bit in `D_0098`, one more in `D_009B`, 1000 on the count) and draws its 3-by-4 block of
-codes $1E-$23 through `func_83A8`; elsewhere it answers by screen or restarts at screen 0.
+**Berths.** `func_8302` tests the character under the player on row 0: a code $09-$1D inside one of the screen's
+three position ranges is a free berth, and it fills it (a bit in `D_0098`, one more in `D_009B`, 1000 on the score) and
+draws its block through `func_83A8`: codes $1E-$20 on the row's upper line and $21-$23 on the lower, each written
+twice, $30 apart. Elsewhere it answers by screen or restarts at screen 0. Each screen has three berths, nine in all;
+a level asks for 5 to 9 of them (`D_8F2A`+$105E).
 
 **The two-player figure.** Players 0 and 1 together draw a 22-row figure, its right half the mirrored copy
 `func_6000` makes at $3100. `func_81B1` places it for the screen from tables in `D_8F2A`; `func_81EB` draws it at row
@@ -41,22 +46,27 @@ $0B while `D_00F5` is set) with `func_83F8`, which moves `D_00CA` back and forth
 and `func_847F` (screen 1: a random `D_052A`, a lane `D_052C` of $68, $80 or $98, and the 15-byte shapes of entry
 `D_0523`); `func_8637` (shape 2 moved to one of eight random slots); `func_86A9`, `func_86B7` (with its return
 `func_86B6`) and `func_86EA` (the step, the two-frame animation and the erasing of the two entries `func_866E` starts);
-`func_875A` (the last 16 less `D_0537` entries of three tables from slot $62); `func_86FC` (clears two bytes in four
-map rows from the pointer `D_00E0`).
+`func_875A` (the last 16 less `D_0537` entries of three tables from slot $62); `func_86FC` (clears two bytes on two
+display lines, and in each line's second copy, from the pointer `D_00E0`).
 
-**Counters and the status rows.** `func_8226` adds `D_00BA`/`D_00BB` in decimal to the six-digit count at
-`D_009D`-`D_009F` and runs into `func_824C`, which writes its digit codes to `D_1F2E`; probably the score. `func_8288`
-writes the four digits of `D_00EB`/`D_00EC` to `D_1F4A`. `func_80FB` draws `D_009C` as code-3 pairs at `D_1F38`;
-`func_865F` writes one digit at `D_1F02` from the table at $9F88 less `D_009B`; `func_87D8` fills the status rows at
-$1F00 from tables in `D_8F2A`, the game's counters with `D_0080` set and the demo's lines otherwise.
+**Counters and the status rows.** The display list loads two status rows, at $1F00 above the playfield's lines and at
+$1F28 below them. `func_87D8` fills them from tables in `D_8F2A`. In a game (`D_0080` set) the upper row reads BERTHS,
+LEVEL and TIME: `func_865F` writes before BERTHS the digit of the level's quota less the berths filled `D_009B`, the
+level's digit follows LEVEL, and `func_63A9` draws the clock's bar after TIME. The lower row holds the score, the tries
+and the bonus: `func_8226` adds `D_00BA`/`D_00BB` in decimal to the six-digit score at `D_009D`-`D_009F` and runs into
+`func_824C`, which writes its digit codes to `D_1F2E` (the rows give this figure no label; it takes 15 for a row reached
+higher than before, 1000 for a berth, and the bonus and the clock at the tally); `func_80FB` draws the tries in reserve
+`D_009C` at `D_1F38`, one code 3 each, two bytes apart; `func_8288` writes the four digits of `D_00EB`/`D_00EC` to
+`D_1F4A`, after the word BONUS at `D_1F44`. Outside a game the upper row holds the demo's lines: KEY with JOYSTICK or
+KEYPAD, and KEY with LEVEL and the starting level's digit.
 
 **Input.** `func_6F88` reads the frame's direction from the keypad code or the analog stick ([architecture](ARCHITECTURE.md#input)).
 
 ## Not known yet
 
-What the code-$27 places, the slots and the objects are in the game: the code tests and draws character codes and
-shapes, and no string names them. The meaning of `D_053A`, `D_0537` and most other RAM locations is read from their
-use only.
+What the code-$27 places and the objects are in the game: the code tests and draws character codes and shapes, and no
+string names them (the status rows name only the berths). The meaning of `D_0537` and most other RAM locations is read
+from their use only.
 
 ## Evidence
 
@@ -65,5 +75,9 @@ use only.
 - The calls: `func_8123` from `func_60B5`'s idle loop at `@L_6398`; `func_8835` and `func_6086` from `func_63A9`'s
   keypad and demo code (`src/code_6000.s`).
 - The text: `func_8123` copies the nine bytes at `D_8F2A`+$10C7 ($21 $1B $27 $1F $00 $29 $30 $1F $2C, "GAME OVER" in
-  the game's character codes, A = $1B) to `D_1F38` (`src/code_8018.s`).
+  the game's character codes, A = $1B) to `D_1F38` (`src/code_8018.s`). Under the same codes the 24 bytes `func_87D8`
+  copies from `D_8F2A`+$4E9 read " BERTHS   LEVEL    TIME ", the six from +$4E3 start with BONUS, and the five
+  `func_858D` copies from +$2D0 read SUPER.
+- The lines: the display list's load addresses ($2000, $2060, $20C0 and on, 22 of them) are the bytes of `D_8858` that
+  `func_8018` copies to `D_1E00`, and `func_83A8` writes each line of a berth's block at Y and at Y plus $30.
 - The tables and offsets named here are the operands in `src/code_8018.s` and `src/code_6000.s`.

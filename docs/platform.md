@@ -24,17 +24,23 @@ the BIOS routine and the vectors are tabled in `PLATFORM.md`.
 - `func_8F17`: the keypad interrupt (VKYBDI): when `D_00FE` is 2 or more it keeps the key code's low five bits in
   `D_00FF`, and it clears `D_00FE` either way.
 - `func_82F6`: sets player 0 at the x `D_00E3` and player 1 eight colour clocks to its right (HPOSP0, HPOSP1).
-- `func_866E`: starts object entry Y (0 or 1) at x $D0 (HPOSP2 plus Y) and a random row $8C-$9B, and draws its shape on
-  the player 2 or 3 page.
+- `func_866E`: starts object entry Y (0 or 1) at x $D0 (HPOSP2 plus Y) and a random height $8C-$9B, and draws its shape
+  on the player 2 or 3 page.
 - `func_871C`: draws the object at slot $32 on the player 2, 3 and missile pages, at double width (SIZEM) for shapes 5
   to 7, else shapes 8 to $0A at normal width.
 
 ## The display list and the bands
 
-The screen's display list is in RAM at `D_1E00` (which of the block copies puts it there is not traced yet);
-`func_80A5` and `func_80D2` (core) change its scan addresses to scroll the rows, and `func_60B5` adds a random amount
-to two of its bytes (`D_1E19`, `D_1E1C`) when it builds a screen. Its interrupts mark bands down the screen, and the handler of the screen
-counts them in `D_00C7`, which `func_63A9` resets to 0 every frame.
+The screen's display list is in RAM at `D_1E00`: the first copy of every screen's block-copy list (`func_8018`) puts
+the 79 bytes at the start of `D_8858` there, so each screen starts from the same list. It loads the upper status row at
+$1F00, then 22 playfield lines at $2000, $2060, $20C0 and on, $60 bytes apart, then the lower status row at $1F28. The
+table at `D_8858`+$4F gives, for each of the 22 lines, where its load address sits in the list (7, $0A, $0D and on to
+$46). `func_80A5` and `func_80D2` (core) change these addresses to scroll the rows, and `func_60B5` adds a random
+amount (0 to 31) to two of them (`D_1E19`, `D_1E1C`) when it builds a screen. The list's interrupts mark bands down the
+screen, and the handler of the screen counts them in `D_00C7`, which `func_63A9` resets to 0 every frame.
+
+While a screen is built the display list is the three bytes at `D_8F2A`+$106B ($41 $00 $20): one jump instruction and
+no line, a blank screen.
 
 ## Evidence
 
@@ -43,3 +49,6 @@ counts them in `D_00C7`, which `func_63A9` resets to 0 every frame.
   `func_8D33`, `func_8E9A` and `func_8DEE` to VDSLST, and `D_8F2A`+$14 holds `func_8F17` for VKYBDI (`PLATFORM.md`,
   `src/code_6000.s`).
 - The registers each function writes: the operands in `src/code_6000.s`, `src/code_8018.s` and `src/code_8D33.s`.
+- The display list: the first source, destination and count of each screen's lists behind the pointers at `D_8000`
+  are $8858, $1E00 and $4E (`func_8068` copies the count plus one); its bytes begin $70 $70 $C2 $00 $1F $10 $54 $00
+  $20 $D4 $60 $20 and end $42 $28 $1F $41 $00 $20.

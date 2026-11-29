@@ -575,9 +575,9 @@ func_8302:
         jsr     func_858D
 @L_83A6:
         ldx     D_00C5
-; draws a 3-by-4 block of character codes behind the pointer for entry X: the pointer is the word for that entry in the table at
-; D_8F2A+$61D when D_00A1 is set, else the word at D_8F2A+$623 plus 3; rows 0 and $30 get $1E-$20, rows $60 and $90 get $21-$23
-; returns A = 0
+; draws the block of a filled place behind the pointer for entry X: the pointer is the word for that entry in the table at D_8F2A+$61D
+; when D_00A1 is set, else the word at D_8F2A+$623 plus 3; that display line gets $1E-$20 and the next, $60 on, $21-$23, each also
+; $30 on, the second copy a scrolling line keeps of its 48 bytes; returns A = 0
 func_83A8:
         txa
         asl     a
@@ -1107,7 +1107,8 @@ func_86EA:
         jmp     func_85F8
 @L_86F9:
         jmp     func_860D
-; clears two bytes at the pointer in D_00E0 in each of four rows $30 apart, then steps the pointer's low byte
+; clears two bytes at the pointer in D_00E0 on two display lines $60 apart and in each line's second copy $30 on, then steps
+; the pointer's low byte
 func_86FC:
         ldy     #$00
         tya
