@@ -76,4 +76,4 @@ emulator provides these.
 | VDSLST | func_8D33 |
 | VDSLST | func_8DEE |
 | VDSLST | func_8E9A |
-| VKYBDI | func_8F17 |
+| VKYBDI | KeyboardImmediateHandler |

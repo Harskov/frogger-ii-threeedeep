@@ -14,7 +14,7 @@
       "end": 28649,
       "functions": [
         {
-          "name": "func_6000",
+          "name": "CartridgeStart",
           "addr": 24576,
           "size": 134
         },
@@ -331,7 +331,7 @@
           "size": 125
         },
         {
-          "name": "func_8F17",
+          "name": "KeyboardImmediateHandler",
           "addr": 36631,
           "size": 19
         }

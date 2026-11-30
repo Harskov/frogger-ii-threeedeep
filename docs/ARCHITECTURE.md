@@ -10,7 +10,7 @@ use them for what they label ([glossary](GLOSSARY.md)); a reading the code does 
 
 ## Boot
 
-`func_6000` (the start vector) clears zero page and the POKEY, GTIA and ANTIC registers and copies twelve bytes from
+`CartridgeStart` (the start vector) clears zero page and the POKEY, GTIA and ANTIC registers and copies twelve bytes from
 `D_8F2A`+$14 to the BIOS's interrupt vectors at $0200 (VIMIRQ to VKYBDF). It turns on player-missile graphics (GRACTL 3,
 PMBASE $28, the DMA shadow `D_0007` at $3E, single-line resolution), so the missiles are at $2B00 and players 0 to 3 at
 $2C00-$2F00, and enables the keypad interrupt ($40 into `D_0000` and IRQEN). It builds a bit-reversal table at `D_3000`
@@ -47,7 +47,7 @@ source has six, beside the fall from `func_6086` into it:
 | From | To | When | Where |
 |---|---|---|---|
 | 1 | 0 | on row 0, the character under the figure is neither blank nor a free berth | `func_8302` |
-| 0 | 1 | the countdown `D_00A3` ends with `D_00F5` clear. It starts at $15 when the figure on row 0 is not on a free berth, when on a lower row it touches no playfield and missiles 0 and 1 touch no player, and on row 5 while `D_0535` is 2 | `func_63A9`, `@L_6D87` and `@L_69A5` |
+| 0 | 1 | the countdown `gCount_A3` ends with `D_00F5` clear. It starts at $15 when the figure on row 0 is not on a free berth, when on a lower row it touches no playfield and missiles 0 and 1 touch no player, and on row 5 while `D_0535` is 2 | `func_63A9`, `@L_6D87` and `@L_69A5` |
 | 0 | 2 | the countdown ends with `D_00F5` set: on row 6 the figure touched player 2 or 3 while `D_00C2` was clear, which starts it at $40. The code runs on into `@L_6D72`, which sets it again to $15 when the figure touches no playfield and missiles 0 and 1 touch no player | `func_63A9`, `@L_6D60` and `@L_6993` |
 | 2 | 0 or 1 | the figure reaches row $0A: 0 when it touches playfield there, else 1 | `func_63A9`, `@L_6C49` |
 | any | 1 | the tally after a filled berth ends, with the clock back at $60 | `func_63A9`, `@L_6468` |
@@ -68,7 +68,7 @@ Nearly all the work happens in the deferred vertical-blank handler `func_63A9` (
   at its end, when the berths filled `D_009B` equal the level's quota at `D_8F2A`+$105E (5, 6, 7, 8, 9 and 9), it clears
   the berths and advances `D_00A0` (up to 5, then `D_00FC` up to 3); either way it rebuilds screen 1 with the clock at
   $60;
-- every fourth frame, the 25 colours behind the pointer `D_00C3` copied to `D_0480`, which the display list
+- every fourth frame, the 25 colours behind the pointer `gPointer_C3` copied to `D_0480`, which the display list
   interrupts load band by band;
 - the scrolling: each of the eleven rows with a nonzero speed in `D_1C00` (bit 7 the direction) adds it to its
   accumulator in `D_0500`; each overflow of 16 steps the row's fine scroll in `D_0510`, and four fine steps make a coarse
@@ -81,7 +81,7 @@ Nearly all the work happens in the deferred vertical-blank handler `func_63A9` (
   zero it sets `D_00E9`;
 - the keypad commands and the sound sequencer (below), and the exit through the BIOS at $FCB2.
 
-`D_00E9` is set in three kinds of place: where the player's x position `D_00E3` leaves its range (about $29-$C7: carried
+`D_00E9` is set in three kinds of place: where the player's x position `gPlayer0HorizontalPosition` leaves its range (about $29-$C7: carried
 by a row, drifting on screen 1, moving on screen 2); at `@L_6E19`, which each screen's tests of the collision registers
 reach (P0PL, P1PL, P0PF, P1PF and P2PL: what the figure may touch differs by screen and row); and when the clock passes
 zero. `func_8123` then plays a three-frame figure, takes one from the tries in reserve `D_009C` (the count `func_80FB`
@@ -92,7 +92,7 @@ with `D_009C` at 4, and `func_63A9` adds one, up to 6, at `@L_6BF2`.
 
 `D_0080` is set during a game. With it clear the handler counts `D_00F8` and, every 256 frames while no tune plays,
 moves to the next screen with `D_00A0` at 5 (`func_8835`): an unattended demo cycling the three screens. The keypad handler
-`func_8F17` keeps the key code's low five bits in `D_00FF` (at most one key every two frames, through `D_00FE`); the
+`KeyboardImmediateHandler` keeps the key code's low five bits in `D_00FF` (at most one key every two frames, through `D_00FE`); the
 vertical blank reads it:
 
 | Code | What the handler does |
@@ -108,7 +108,7 @@ plus one. Which keys give these codes is the console's matter, and the shapes of
 
 ## Input
 
-`func_6F88` gives the frame one direction bit in `D_00F9`: from `D_00FF` with `D_0081` set, else from the analog
+`func_6F88` gives the frame one direction bit in `gFlags_F9`: from `D_00FF` with `D_0081` set, else from the analog
 stick's pot shadows (`$11`, `$12`), each tested against a low and a high edge in `D_0550` that follow the readings, up
 to the limits at `D_6FE9`. The fire button is TRIG0, read in `func_63A9`.
 

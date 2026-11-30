@@ -17,7 +17,7 @@ func_8D33:
         sta     COLPF1
         cpx     #$00
         bne     @L_8D68
-        lda     D_00FD
+        lda     gCharacterBaseAddress
         sta     CHBASE
         lda     #$8E
         ldy     #$07
@@ -50,12 +50,12 @@ func_8D33:
 @L_8D8E:
         cpx     #$04
         bne     @L_8DA6
-        lda     D_0532
+        lda     gPlayer2HorizontalPosition_0532
         sta     HPOSP2
         lda     #$0E
         sta     COLPM2
         sta     COLPM3
-        lda     D_0521
+        lda     gPlayer3HorizontalPosition_0521
         sta     HPOSP3
 @L_8DA6:
         cpx     #$05
@@ -76,7 +76,7 @@ func_8D33:
 @L_8DC3:
         cpx     #$07
         bne     @L_8DD5
-        lda     D_0532
+        lda     gPlayer2HorizontalPosition_0532
         sta     WSYNC
         sta     HPOSP2
         lda     #$0E
@@ -98,8 +98,8 @@ func_8D33:
         pla
         rti
 ; the display list interrupt of the screens with D_00A1 past 1 (func_60B5 points VDSLST here): each band as in func_8D33; bands 0,
-; 10 and 11 also change the background; band 3 moves players 2 and 3 to D_0544 and D_0545, player 2 coloured D_054C (or $36 when
-; it is zero); band 11 moves them to D_053C, spaced by a table entry D_00FB picks
+; 10 and 11 also change the background; band 3 moves players 2 and 3 to gPlayer2HorizontalPosition_0544 and gPlayer3HorizontalPosition_0545, player 2 coloured D_054C (or $36 when
+; it is zero); band 11 moves them to gPlayer2HorizontalPosition_053C, spaced by a table entry D_00FB picks
 func_8DEE:
         pha
         txa
@@ -117,7 +117,7 @@ func_8DEE:
         sta     COLPF1
         cpx     #$00
         bne     @L_8E24
-        lda     D_00FD
+        lda     gCharacterBaseAddress
         sta     CHBASE
         lda     #$90
         ldy     #$08
@@ -153,7 +153,7 @@ func_8DEE:
         sta     D_000A
         ldy     #$00
 @L_8E52:
-        lda     D_053C
+        lda     gPlayer2HorizontalPosition_053C
         sta     HPOSP2
         clc
         adc     D_8F2A+$1064,y
@@ -172,9 +172,9 @@ func_8DEE:
 @L_8E73:
         cpx     #$03
         bne     @L_8E92
-        lda     D_0544
+        lda     gPlayer2HorizontalPosition_0544
         sta     HPOSP2
-        lda     D_0545
+        lda     gPlayer3HorizontalPosition_0545
         sta     HPOSP3
         lda     D_054C
         bne     @L_8E8A
@@ -192,8 +192,8 @@ func_8DEE:
         pla
         rti
 ; the display list interrupt of the screen with D_00A1 at 1 (func_60B5 points VDSLST here): each band as in func_8D33; bands 0, 10
-; and 11 also change the background (and the character base on 0 and 11); below the line D_00FA sets, player 2 goes dark and
-; moves to D_052C
+; and 11 also change the background (and the character base on 0 and 11); below the line gCount_FA sets, player 2 goes dark and
+; moves to gPlayer2HorizontalPosition_052C
 func_8E9A:
         pha
         txa
@@ -213,7 +213,7 @@ func_8E9A:
         bne     @L_8ED2
         lda     #$A8
         sta     COLBK
-        lda     D_00FD
+        lda     gCharacterBaseAddress
         sta     CHBASE
         lda     #$94
         ldy     #$08
@@ -247,12 +247,12 @@ func_8E9A:
         sta     D_00F2
         lda     #$B1
         sec
-        sbc     D_00FA
+        sbc     gCount_FA
         cmp     D_00F2
         bcs     @L_8F0F
         lda     #$00
         sta     COLPM2
-        lda     D_052C
+        lda     gPlayer2HorizontalPosition_052C
         sta     HPOSP2
 @L_8F0F:
         inc     D_00C7
@@ -263,7 +263,7 @@ func_8E9A:
         pla
         rti
 ; the keypad interrupt handler: when the flag in D_00FE is 2 or more, it stores the key code's low five bits in D_00FF; the flag is cleared either way
-func_8F17:
+KeyboardImmediateHandler:
         lda     D_00FE
         cmp     #$02
         bcc     @L_8F24

@@ -15,8 +15,8 @@ which carries the `platform` label.
   note, so in a game it plays only until the first sound effect.
 - `func_84AC`: starts sound entry A on channels 1 and 2. An entry already playing (`D_00CB`) keeps the channels unless
   A is higher than its number in `D_00CC`. It silences channels 1 and 2, reads the entry's header from the table at
-  `D_8858`+$78 into `D_00CD`-`D_00CF`, `D_00ED` and `D_00EF` (one byte per channel, `D_00CE` of them), takes the step
-  pointer `D_00D6` from `D_8F2A`+$106E and the starting frequency from `D_00F1` (when that is zero, from the entry's
+  `D_8858`+$78 into `D_00CD`-`D_00CF`, `D_00ED` and `D_00EF` (one byte per channel, `gCount_CE` of them), takes the step
+  pointer `gPointer_D6` from `D_8F2A`+$106E and the starting frequency from `D_00F1` (when that is zero, from the entry's
   byte at `D_8858`+$65). Whether it started the entry or not, it then clears `D_008A` and `D_008B` and silences
   channels 3 and 4: the tune stops.
   Outside a game (`D_0080` clear) a nonzero A is only stored in `D_00F1`; entry 0 still starts. Its callers pass
@@ -27,8 +27,8 @@ which carries the `platform` label.
 ## The effects' sequencer
 
 At the end of every frame `func_63A9` steps the entry `func_84AC` started: every `D_00CD` frames it reads the next
-control byte through `D_00D6` (the channels' distortion and volume, with `D_00EF`) and, for each of the entry's
-`D_00CE` channels, adds the next data byte to the channel's frequency in `D_00DE` and writes AUDF1 or AUDF2. A data
+control byte through `gPointer_D6` (the channels' distortion and volume, with `D_00EF`) and, for each of the entry's
+`gCount_CE` channels, adds the next data byte to the channel's frequency in `D_00DE` and writes AUDF1 or AUDF2. A data
 byte of $80 ends the entry and silences channels 1 and 2.
 
 ## Evidence

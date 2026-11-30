@@ -25,7 +25,7 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 
 ## Progress
 
-**56 of 56 game functions are matched** (6,688 of 6,688 bytes of code, 100.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 56 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**56 of 56 game functions are matched** (6,688 of 6,688 bytes of code, 100.0 %). 2 of the matched and 2 of all game functions carry a name whose evidence a script checked; so do 56 of 209 globals the matched code reaches; 56 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
@@ -35,10 +35,10 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 | M4 Core | done | 43/43 core functions matched; FORMATS.md present |
 | M5 Gameplay | done | 0/0 gameplay functions matched (no function carries the label) |
 | M6 Complete | done | 56/56 game functions matched; check ok=True |
-| M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-11-29T13:44:42Z) |
+| M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-11-29T19:29:38Z) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
 | M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
-| M10 Designed | done | GAME-DESIGN-DOCUMENT.md Final; gdd.py check ok=True; coverage current |
+| M10 Designed | current | GAME-DESIGN-DOCUMENT.md Final; gdd.py check ok=False; check stale: the facts, the tables' config or gdd.py changed since it ran, and the document fails the check now; written at 56 of 56 game functions matched; last name pass 2026-11-26T08:39:47Z; now 56 of 56 game functions matched; last name pass 2026-11-30T11:21:53Z; former names: 1; no audit recorded on this text (S14's closing `gdd.py check --run <run>`) |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
 

@@ -21,8 +21,8 @@ screen is built.
 map at $2000 and each scrolls through a 48-byte window: `func_80A5` and `func_80D2` step one line's scan address in the
 display list at `D_1E00` up or down by one byte within its window, the coarse step of a row's scroll. A line shows 48
 bytes from its scan address, so what scrolls is stored twice, $30 apart, in the line's $60 bytes. `func_82E2` gives the
-player's row `D_00A2` from its y `D_00E4`; `func_82C0` points `D_0092` at that row's line and returns the column for the
-x `D_00E3`; `func_82BA` returns the character there. `func_853D` snaps `D_00E3` to the nearest column holding code $27
+player's row `D_00A2` from its y `D_00E4`; `func_82C0` points `gPointer_92` at that row's line and returns the column for the
+x `gPlayer0HorizontalPosition`; `func_82BA` returns the character there. `func_853D` snaps `gPlayer0HorizontalPosition` to the nearest column holding code $27
 on the player's row; `func_858D` clears that place on both of the row's lines, counts `D_053A`, adds 25 to the bonus
 `D_00EB`/`D_00EC` and starts a sound. When the count reaches the level's figure at `D_8F2A`+$1D0 (18 while `D_00A0` is 0
 to 2, 21 from 3) it adds 1500 more and writes SUPER before the word BONUS.
@@ -34,7 +34,7 @@ twice, $30 apart. Elsewhere it answers by screen or restarts at screen 0. Each s
 a level asks for 5 to 9 of them (`D_8F2A`+$105E).
 
 **The two-player figure.** Players 0 and 1 together draw a 22-row figure, its right half the mirrored copy
-`func_6000` makes at $3100. `func_81B1` places it for the screen from tables in `D_8F2A`; `func_81EB` draws it at row
+`CartridgeStart` makes at $3100. `func_81B1` places it for the screen from tables in `D_8F2A`; `func_81EB` draws it at row
 `D_00E4`, `func_81FE` erases it, and `func_820F` moves it to `D_008D`/`D_00AE` and redraws it. Its x position is set
 by `func_82F6` (platform). That it is the player's figure follows from its moving with the stick and fire button in
 `func_63A9`; what it depicts the code does not say.
@@ -42,12 +42,12 @@ by `func_82F6` (platform). That it is the player's figure follows from its movin
 **Objects on players 2 and 3 and the missiles.** `func_85E0` looks up shape A in the word table at $8D03 and its
 length at $8D23; `func_85F8`, `func_860D` and `func_8622` copy it to the player 2, player 3 and missile pages (or erase
 it when A's top bit is set). Built on them: `func_842B` (the object at slot $90, shapes $0B-$0F, flashing with sound
-$0B while `D_00F5` is set) with `func_83F8`, which moves `D_00CA` back and forth by bit 7 of `D_0522`; `func_845A`
-and `func_847F` (screen 1: a random `D_052A`, a lane `D_052C` of $68, $80 or $98, and the 15-byte shapes of entry
+$0B while `D_00F5` is set) with `func_83F8`, which moves `D_00CA` back and forth by bit 7 of `gFlags_0522`; `func_845A`
+and `func_847F` (screen 1: a random `D_052A`, a lane `gPlayer2HorizontalPosition_052C` of $68, $80 or $98, and the 15-byte shapes of entry
 `D_0523`); `func_8637` (shape 2 moved to one of eight random slots); `func_86A9`, `func_86B7` (with its return
 `func_86B6`) and `func_86EA` (the step, the two-frame animation and the erasing of the two entries `func_866E` starts);
 `func_875A` (the last 16 less `D_0537` entries of three tables from slot $62); `func_86FC` (clears two bytes on two
-display lines, and in each line's second copy, from the pointer `D_00E0`).
+display lines, and in each line's second copy, from the pointer `gPointer_E0`).
 
 **Counters and the status rows.** The display list loads two status rows, at $1F00 above the playfield's lines and at
 $1F28 below them. `func_87D8` fills them from tables in `D_8F2A`. In a game (`D_0080` set) the upper row reads BERTHS,

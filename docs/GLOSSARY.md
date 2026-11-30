@@ -29,5 +29,5 @@ what the code does.
 | demo | the state with `D_0080` clear, in which the screens follow each other every 256 frames | `func_63A9`, `func_8835` |
 | deferred vertical blank | the per-frame interrupt handler the BIOS runs through VVBLKD ($0204): `func_63A9`, or `func_877A` while a screen is built | `PLATFORM.md` |
 | display list interrupt | an interrupt ANTIC raises at a marked display list line; the BIOS jumps through VDSLST ($0206) | `PLATFORM.md` |
-| player-missile graphics | GTIA's four players and four missiles, drawn from the pages above PMBASE ($28 here: $2B00-$2FFF) | `func_6000` |
+| player-missile graphics | GTIA's four players and four missiles, drawn from the pages above PMBASE ($28 here: $2B00-$2FFF) | `CartridgeStart` |
 | systematic name | a name with no evidence: `func_<addr>` for code, `D_<addr>` for data and RAM | `include/ram.inc` |

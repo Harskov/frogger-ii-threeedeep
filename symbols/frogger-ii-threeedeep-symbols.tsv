@@ -1,5 +1,5 @@
 name	unit	kind	status	label	evidence
-func_6000	code_6000	function	matched	platform	the cartridge's start vector (GOCART, $BFFE) points at it
+CartridgeStart	code_6000	function	matched	platform	the cartridge's start vector (GOCART, $BFFE) points at it; renamed from func_6000
 func_6086	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
 func_60B5	code_6000	function	matched	platform	it stores to the display register HPOSP0 at $60BF
 func_63A9	code_6000	function	matched	platform	its address is stored to the interrupt vector VVBLKD
@@ -54,4 +54,4 @@ func_8844	code_8018	function	matched	core	called from func_60B5; it touches no a
 func_8D33	code_8D33	function	matched	platform	its address is stored to the interrupt vector VDSLST
 func_8DEE	code_8D33	function	matched	platform	its address is stored to the interrupt vector VDSLST
 func_8E9A	code_8D33	function	matched	platform	its address is stored to the interrupt vector VDSLST
-func_8F17	code_8D33	function	matched	platform	its address is stored to the interrupt vector VKYBDI
+KeyboardImmediateHandler	code_8D33	function	matched	platform	its address is stored to the interrupt vector VKYBDI; renamed from func_8F17

@@ -1,7 +1,7 @@
 ; The start vector: clears zero page and the POKEY, GTIA and ANTIC registers, takes the six BIOS vectors from D_8F2A+$14 (VVBLKD gets func_63A9),
 ; builds the bit-reversed byte table at D_3000 and through it writes to $3100 a mirrored copy of the bytes at $8A6D, up to their $FF end: the
 ; right half of each two-player shape. Then sets D_00A1 to 3, calls func_8018 and runs on into func_6086.
-func_6000:
+CartridgeStart:
         lda     #$00
         tax
 @L_6003:
@@ -48,25 +48,25 @@ func_6000:
         inx
         bne     @L_604B
         lda     #<(D_8858+$215)
-        sta     D_0090
+        sta     gPointer_90
         lda     #>(D_8858+$215)
-        sta     D_0091
+        sta     gPointerHi_91
         lda     #<$3100
-        sta     D_0094
+        sta     gPointer_94
         lda     #>$3100
-        sta     D_0095
+        sta     gPointerHi_95
         ldy     #$00
 @L_606A:
-        lda     (D_0090),y
+        lda     (gPointer_90),y
         tax
         lda     D_3000,x
-        sta     (D_0094),y
+        sta     (gPointer_94),y
         cmp     #$FF
         beq     @L_607F
         iny
         bne     @L_606A
-        inc     D_0091
-        inc     D_0095
+        inc     gPointerHi_91
+        inc     gPointerHi_95
         bne     @L_606A
 @L_607F:
         ldx     #$03
@@ -79,12 +79,12 @@ func_6086:
         lda     #$00
         ldx     #$7C
 @L_608A:
-        sta     D_0083,x
+        sta     gPointer_83,x
         dex
         bpl     @L_608A
         jsr     func_824C
         lda     #$10
-        sta     D_00FD
+        sta     gCharacterBaseAddress
         lda     #$01
         sta     D_00A9
         sta     D_008A
@@ -134,7 +134,7 @@ func_60B5:
         dey
         bpl     @L_60E6
         sta     D_00C9
-        sta     D_00F9
+        sta     gFlags_F9
         sta     D_00FF
         sta     D_00A7
         sta     D_00AA
@@ -148,37 +148,37 @@ func_60B5:
         asl     a
         tax
         lda     D_8F2A+$859,x
-        sta     D_0090
+        sta     gPointer_90
         lda     D_8F2A+$85A,x
-        sta     D_0091
+        sta     gPointerHi_91
         lda     D_8F2A+$85F,x
-        sta     D_00C0
+        sta     gPointer_C0
         lda     D_8F2A+$860,x
-        sta     D_00C1
+        sta     gPointerHi_C1
         ldx     #$00
 @L_611E:
         txa
         tay
-        lda     (D_00C0),y
-        sta     D_0094
+        lda     (gPointer_C0),y
+        sta     gPointer_94
         iny
-        lda     (D_00C0),y
-        sta     D_0095
+        lda     (gPointer_C0),y
+        sta     gPointerHi_95
         tya
         tax
         ldy     #$07
 @L_612D:
-        lda     (D_0090),y
-        sta     (D_0094),y
+        lda     (gPointer_90),y
+        sta     (gPointer_94),y
         dey
         bpl     @L_612D
-        lda     D_0090
+        lda     gPointer_90
         clc
         adc     #$08
-        sta     D_0090
-        lda     D_0091
+        sta     gPointer_90
+        lda     gPointerHi_91
         adc     #$00
-        sta     D_0091
+        sta     gPointerHi_91
         inx
         cpx     D_00B8
         bcc     @L_611E
@@ -186,20 +186,20 @@ func_60B5:
         asl     a
         tax
         lda     D_8F2A+$543,x
-        sta     D_00C0
+        sta     gPointer_C0
         lda     D_8F2A+$544,x
-        sta     D_00C1
+        sta     gPointerHi_C1
         lda     D_00A0
         asl     a
         tay
-        lda     (D_00C0),y
-        sta     D_0083
+        lda     (gPointer_C0),y
+        sta     gPointer_83
         iny
-        lda     (D_00C0),y
-        sta     D_0084
+        lda     (gPointer_C0),y
+        sta     gPointerHi_84
         ldy     #$0A
 @L_6163:
-        lda     (D_0083),y
+        lda     (gPointer_83),y
         beq     @L_616D
         clc
         adc     D_00FC
@@ -221,127 +221,127 @@ func_60B5:
         asl     a
         tax
         lda     D_8F2A+$F82,x
-        sta     D_00C3
+        sta     gPointer_C3
         lda     D_8F2A+$F83,x
-        sta     D_00C4
+        sta     gPointerHi_C4
         lda     D_8F2A+$519,x
-        sta     D_00C0
+        sta     gPointer_C0
         lda     D_8F2A+$51A,x
-        sta     D_00C1
+        sta     gPointerHi_C1
         lda     D_00A0
         asl     a
         tay
-        lda     (D_00C0),y
-        sta     D_0083
+        lda     (gPointer_C0),y
+        sta     gPointer_83
         iny
-        lda     (D_00C0),y
-        sta     D_0084
+        lda     (gPointer_C0),y
+        sta     gPointerHi_84
 @L_61AC:
         ldy     #$00
-        lda     (D_0083),y
-        sta     D_0085
-        inc     D_0083
-        lda     (D_0083),y
+        lda     (gPointer_83),y
+        sta     gPointer_85
+        inc     gPointer_83
+        lda     (gPointer_83),y
         bne     @L_61BB
         jmp     @L_626C
 @L_61BB:
-        sta     D_0086
-        inc     D_0083
-        lda     (D_0085),y
+        sta     gPointerHi_86
+        inc     gPointer_83
+        lda     (gPointer_85),y
         and     #$0F
         sta     D_00B5
-        lda     (D_0085),y
+        lda     (gPointer_85),y
         lsr     a
         lsr     a
         lsr     a
         lsr     a
-        sta     D_00B4
-        inc     D_0085
+        sta     gCount_B4
+        inc     gPointer_85
 @L_61CF:
         ldx     D_00B5
         ldy     #$00
-        lda     D_0085
-        sta     D_00B6
-        lda     D_0086
-        sta     D_00B7
-        lda     (D_0083),y
-        sta     D_00B0
-        inc     D_0083
-        lda     (D_0083),y
+        lda     gPointer_85
+        sta     gPointer_B6
+        lda     gPointerHi_86
+        sta     gPointerHi_B7
+        lda     (gPointer_83),y
+        sta     gPointer_B0
+        inc     gPointer_83
+        lda     (gPointer_83),y
         bne     @L_61EA
-        inc     D_0083
+        inc     gPointer_83
         jmp     @L_61AC
 @L_61EA:
-        sta     D_00B1
-        inc     D_0083
-        lda     (D_0083),y
+        sta     gPointerHi_B1
+        inc     gPointer_83
+        lda     (gPointer_83),y
         sta     D_00B8
-        inc     D_0083
-        lda     (D_0083),y
+        inc     gPointer_83
+        lda     (gPointer_83),y
         sta     D_00B9
-        inc     D_0083
+        inc     gPointer_83
         jmp     @L_6248
 @L_61FD:
         dex
         bpl     @L_622C
         dec     D_00B8
         bmi     @L_61CF
-        lda     D_00B0
+        lda     gPointer_B0
         sec
         sbc     #$60
-        sta     D_00B0
-        lda     D_00B1
+        sta     gPointer_B0
+        lda     gPointerHi_B1
         sbc     #$00
-        sta     D_00B1
-        lda     D_00B0
+        sta     gPointerHi_B1
+        lda     gPointer_B0
         clc
         adc     D_00B9
-        sta     D_00B0
+        sta     gPointer_B0
         lda     #$00
         tay
-        adc     D_00B1
-        sta     D_00B1
-        lda     D_0085
-        sta     D_00B6
-        lda     D_0086
-        sta     D_00B7
+        adc     gPointerHi_B1
+        sta     gPointerHi_B1
+        lda     gPointer_85
+        sta     gPointer_B6
+        lda     gPointerHi_86
+        sta     gPointerHi_B7
         ldx     D_00B5
         jmp     @L_6248
 @L_622C:
-        lda     D_00B0
+        lda     gPointer_B0
         clc
         adc     #$60
-        sta     D_00B0
-        lda     D_00B1
+        sta     gPointer_B0
+        lda     gPointerHi_B1
         adc     #$00
-        sta     D_00B1
-        lda     D_00B6
+        sta     gPointerHi_B1
+        lda     gPointer_B6
         clc
         adc     #$01
-        adc     D_00B4
-        sta     D_00B6
-        lda     D_00B7
+        adc     gCount_B4
+        sta     gPointer_B6
+        lda     gPointerHi_B7
         adc     #$00
-        sta     D_00B7
+        sta     gPointerHi_B7
 @L_6248:
-        lda     D_00B0
+        lda     gPointer_B0
         clc
         adc     #$30
-        sta     D_00B2
-        lda     D_00B1
+        sta     gPointer_B2
+        lda     gPointerHi_B1
         adc     #$00
-        sta     D_00B3
+        sta     gPointerHi_B3
         ldy     #$00
 @L_6257:
-        lda     (D_00B6),y
-        sta     (D_00B0),y
+        lda     (gPointer_B6),y
+        sta     (gPointer_B0),y
         lda     D_00B5
         beq     @L_6263
-        lda     (D_00B6),y
-        sta     (D_00B2),y
+        lda     (gPointer_B6),y
+        sta     (gPointer_B2),y
 @L_6263:
         iny
-        cpy     D_00B4
+        cpy     gCount_B4
         bcc     @L_6257
         beq     @L_6257
         bne     @L_61FD
@@ -379,9 +379,9 @@ func_60B5:
         lda     #>func_8DEE
         sta     VDSLST+1
         lda     #>$2660
-        sta     D_00E1
+        sta     gPointerHi_E1
         lda     #<$2660
-        sta     D_00E0
+        sta     gPointer_E0
         ldy     #$00
         sty     D_054C
         jsr     func_866E
@@ -407,14 +407,14 @@ func_60B5:
         dey
         bpl     @L_62D4
         jsr     func_845A
-        lda     D_052C
-        sta     D_052E
+        lda     gPlayer2HorizontalPosition_052C
+        sta     gPlayer2HorizontalPosition_052E
         sta     HPOSP2
         lda     #$00
         sta     D_0523
         sta     D_0524
         sta     SIZEM
-        sta     D_00FA
+        sta     gCount_FA
         lda     #$A8
         sta     D_052D
         lda     RANDOM
@@ -603,7 +603,7 @@ func_63A9:
         ldx     D_0004
         ldy     #$18
 @L_647F:
-        lda     (D_00C3),y
+        lda     (gPointer_C3),y
         cpx     #$80
         bcc     @L_6489
         eor     D_0001
@@ -645,10 +645,10 @@ func_63A9:
         lda     D_00E2
         and     #$03
         bne     @L_64F8
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         clc
         adc     D_00AF
-        sta     D_00E3
+        sta     gPlayer0HorizontalPosition
         cmp     #$27
         bcc     @L_64DC
         cmp     #$CA
@@ -673,7 +673,7 @@ func_63A9:
         ldx     #$0A
         stx     D_00C5
         lda     #>D_1E00
-        sta     D_0091
+        sta     gPointerHi_91
 @L_6503:
         lda     D_1C00,x
         bne     @L_650B
@@ -691,13 +691,13 @@ func_63A9:
         beq     @L_6533
         cpx     D_00A2
         bne     @L_6533
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         cmp     #$C8
         bcc     @L_652E
         sta     D_00E9
         bne     @L_6533
 @L_652E:
-        inc     D_00E3
+        inc     gPlayer0HorizontalPosition
         jsr     func_82F6
 @L_6533:
         lda     D_0500,x
@@ -710,7 +710,7 @@ func_63A9:
         beq     @L_654F
         cpx     D_00A2
         bne     @L_654F
-        inc     D_00E3
+        inc     gPlayer0HorizontalPosition
         jsr     func_82F6
 @L_654F:
         lda     D_0510,x
@@ -734,13 +734,13 @@ func_63A9:
         beq     @L_6589
         cpx     D_00A2
         bne     @L_6589
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         cmp     #$29
         bcs     @L_6584
         sta     D_00E9
         bne     @L_6589
 @L_6584:
-        dec     D_00E3
+        dec     gPlayer0HorizontalPosition
         jsr     func_82F6
 @L_6589:
         lda     D_0500,x
@@ -753,7 +753,7 @@ func_63A9:
         beq     @L_65A5
         cpx     D_00A2
         bne     @L_65A5
-        dec     D_00E3
+        dec     gPlayer0HorizontalPosition
         jsr     func_82F6
 @L_65A5:
         lda     D_0510,x
@@ -783,11 +783,11 @@ func_63A9:
         lda     #$00
         sta     D_00A9
         lda     #$10
-        cmp     D_00FD
+        cmp     gCharacterBaseAddress
         bne     @L_65DF
         lda     #$14
 @L_65DF:
-        sta     D_00FD
+        sta     gCharacterBaseAddress
 @L_65E1:
         lda     D_00A1
         bne     @L_65E8
@@ -820,7 +820,7 @@ func_63A9:
 @L_6615:
         ldy     #$01
 @L_6617:
-        lda     D_053C
+        lda     gPlayer2HorizontalPosition_053C
         clc
         adc     D_8F2A+$1064,y
         ldx     #$03
@@ -842,8 +842,8 @@ func_63A9:
         lda     D_00F4
         beq     @L_6646
 @L_663B:
-        dec     D_053C
-        lda     D_053C
+        dec     gPlayer2HorizontalPosition_053C
+        lda     gPlayer2HorizontalPosition_053C
         bne     @L_6646
         jsr     func_871C
 @L_6646:
@@ -871,10 +871,10 @@ func_63A9:
         lda     D_00E2
         and     #$07
         bne     @L_66D6
-        lda     D_0544,y
+        lda     gPlayer2HorizontalPosition_0544,y
         clc
         adc     D_0548,y
-        sta     D_0544,y
+        sta     gPlayer2HorizontalPosition_0544,y
         cmp     #$21
         bcs     @L_668B
         lda     #$00
@@ -999,10 +999,10 @@ func_63A9:
         bne     @L_6799
         lda     RANDOM
         bmi     @L_676C
-        inc     D_052E
+        inc     gPlayer2HorizontalPosition_052E
         bne     @L_676F
 @L_676C:
-        dec     D_052E
+        dec     gPlayer2HorizontalPosition_052E
 @L_676F:
         dec     D_052D
         lda     D_052D
@@ -1013,10 +1013,10 @@ func_63A9:
         jsr     func_85F8
         lda     #$B2
         sec
-        sbc     D_00FA
+        sbc     gCount_FA
         sta     D_052D
-        lda     D_052C
-        sta     D_052E
+        lda     gPlayer2HorizontalPosition_052C
+        sta     gPlayer2HorizontalPosition_052E
         lda     RANDOM
         sta     D_00F1
         lda     #$01
@@ -1030,7 +1030,7 @@ func_63A9:
 @L_67A5:
         lda     #$0E
         sta     COLPM2
-        lda     D_052E
+        lda     gPlayer2HorizontalPosition_052E
         sta     HPOSP2
         lda     D_00E2
         and     #$07
@@ -1043,32 +1043,32 @@ func_63A9:
         jsr     func_845A
         jmp     @L_6947
 @L_67C5:
-        bit     D_052B
+        bit     gFlags_052B
         bmi     @L_67DA
-        inc     D_00FA
-        lda     D_00FA
+        inc     gCount_FA
+        lda     gCount_FA
         cmp     D_052A
         bcc     @L_67E3
         ldy     #$FF
-        sty     D_052B
+        sty     gFlags_052B
         bmi     @L_67E3
 @L_67DA:
-        dec     D_00FA
-        lda     D_00FA
+        dec     gCount_FA
+        lda     gCount_FA
         bne     @L_67E3
         jsr     func_845A
 @L_67E3:
         ldx     #$00
         lda     #$C2
         sec
-        sbc     D_00FA
+        sbc     gCount_FA
         tay
 @L_67EB:
         lda     D_3000,x
         sta     D_2E00,y
         iny
         inx
-        cpx     D_00FA
+        cpx     gCount_FA
         bcc     @L_67EB
         ldx     #$40
 @L_67F9:
@@ -1106,8 +1106,8 @@ func_63A9:
         lda     D_00A0
         cmp     #$03
         bcc     @L_6849
-        dec     D_0532
-        lda     D_0532
+        dec     gPlayer2HorizontalPosition_0532
+        lda     gPlayer2HorizontalPosition_0532
         bne     @L_6846
         lda     #$09
         jsr     func_84AC
@@ -1253,7 +1253,7 @@ func_63A9:
         lda     D_00E9
         bne     @L_69AC
         sta     D_0004
-        ldy     D_00A3
+        ldy     gCount_A3
         beq     @L_69AC
         lda     D_00E2
         and     #$01
@@ -1264,27 +1264,27 @@ func_63A9:
         ldx     D_00E4
         ldy     #$00
         lda     #<(D_8858+$245)       ; the pointer the word at D_8858+$48F holds
-        sta     D_0096
+        sta     gPointer_96
         lda     #>(D_8858+$245)
-        sta     D_0097
+        sta     gPointerHi_97
         lda     #<$3130               ; and the one at D_8858+$49F
-        sta     D_008E
+        sta     gPointer_8E
         lda     #>$3130
-        sta     D_008F
+        sta     gPointerHi_8F
 @L_697B:
-        lda     (D_0096),y
+        lda     (gPointer_96),y
         sta     D_2C00,x
-        lda     (D_008E),y
+        lda     (gPointer_8E),y
         sta     D_2D00,x
         inx
         iny
-        cpy     D_00A3
+        cpy     gCount_A3
         bne     @L_697B
         lda     #$00
         sta     D_2C00,y
         sta     D_2D00,y
 @L_6993:
-        dec     D_00A3
+        dec     gCount_A3
         bne     @L_69AC
         lda     D_00F5
         beq     @L_69A5
@@ -1309,7 +1309,7 @@ func_63A9:
         lda     D_00A2
         cmp     #$0A
         beq     @L_6A11
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         cmp     #$C8
         bcs     @L_69CA
         cmp     #$29
@@ -1333,8 +1333,8 @@ func_63A9:
         adc     #$01
 @L_69E2:
         clc
-        adc     D_00E3
-        sta     D_00E3
+        adc     gPlayer0HorizontalPosition
+        sta     gPlayer0HorizontalPosition
         jsr     func_82F6
         lda     D_00BF
 @L_69EC:
@@ -1363,7 +1363,7 @@ func_63A9:
 @L_6A11:
         lda     D_00E9
         ora     D_00E8
-        ora     D_00A3
+        ora     gCount_A3
         bne     @L_6A21
         lda     D_00E2
         and     #$01
@@ -1381,10 +1381,10 @@ func_63A9:
         bne     @L_6A62
         lda     D_0081
         beq     @L_6A40
-        lda     D_00F9
+        lda     gFlags_F9
         bne     @L_6A67
         lda     D_00A7
-        sta     D_00F9
+        sta     gFlags_F9
         bne     @L_6A62
 @L_6A40:
         lda     TRIG0
@@ -1410,7 +1410,7 @@ func_63A9:
 @L_6A65:
         sta     D_00AD
 @L_6A67:
-        lda     D_00F9
+        lda     gFlags_F9
         sta     D_00A7
         bne     @L_6A70
         jmp     @L_6B7D
@@ -1421,7 +1421,7 @@ func_63A9:
         jsr     func_84AC
         lda     D_00A4
         beq     @L_6A92
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         cmp     #$C0
         bcs     @L_6ACA
         jsr     func_81FE
@@ -1474,7 +1474,7 @@ func_63A9:
         beq     @L_6AD9
         ldx     #$02
 @L_6AD9:
-        lda     D_00F9
+        lda     gFlags_F9
         cmp     #$02
         beq     @L_6B21
         cmp     #$04
@@ -1483,7 +1483,7 @@ func_63A9:
         beq     @L_6AE9
         bne     @L_6B19
 @L_6AE9:
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         cmp     #$C0
         bcc     @L_6AF2
         clc
@@ -1495,7 +1495,7 @@ func_63A9:
         tax
         bne     @L_6B04
 @L_6AF9:
-        lda     D_00E3
+        lda     gPlayer0HorizontalPosition
         cmp     #$31
         bcc     @L_6B1D
         txa
@@ -1509,8 +1509,8 @@ func_63A9:
         sta     D_00E6
         sta     D_00AF
         clc
-        adc     D_00E3
-        sta     D_00E3
+        adc     gPlayer0HorizontalPosition
+        sta     gPlayer0HorizontalPosition
         jsr     func_82F6
         bne     @L_6B46
 @L_6B19:
@@ -1544,13 +1544,13 @@ func_63A9:
         sta     D_00E4
 @L_6B46:
         lda     D_8858+$48B,x
-        sta     D_0096
+        sta     gPointer_96
         lda     D_8858+$48C,x
-        sta     D_0097
+        sta     gPointerHi_97
         lda     D_8858+$49B,x
-        sta     D_008E
+        sta     gPointer_8E
         lda     D_8858+$49C,x
-        sta     D_008F
+        sta     gPointerHi_8F
 @L_6B5A:
         jsr     func_81EB
         lda     D_00E7
@@ -1564,7 +1564,7 @@ func_63A9:
         sta     D_00E5
         sta     D_00E6
         sta     D_00FF
-        ldx     D_00E3
+        ldx     gPlayer0HorizontalPosition
         cpx     #$C0
         bcs     @L_6B7D
         cpx     #$31
@@ -1574,7 +1574,7 @@ func_63A9:
         lda     D_00E7
         ora     D_00E9
         ora     D_00E8
-        ora     D_00A3
+        ora     gCount_A3
         ora     D_00F5
         bne     @L_6B91
         lda     D_00E2
@@ -1718,10 +1718,10 @@ func_63A9:
         bcc     @L_6CFC
         lda     #$00
         sta     D_00AF
-        lda     D_00F9
+        lda     gFlags_F9
         and     #$04
         bne     @L_6CA8
-        lda     D_00F9
+        lda     gFlags_F9
         and     #$08
         beq     @L_6CBA
         lda     #$02
@@ -1738,7 +1738,7 @@ func_63A9:
         sta     D_00C9
         jmp     @L_6CE4
 @L_6CBA:
-        lda     D_00F9
+        lda     gFlags_F9
         and     #$01
         beq     @L_6CD5
         lda     D_00C9
@@ -1810,9 +1810,9 @@ func_63A9:
         beq     @L_6D44
         lda     D_00C2
         bne     @L_6D44
-        lda     D_0522
+        lda     gFlags_0522
         eor     #$FF
-        sta     D_0522
+        sta     gFlags_0522
         lda     #$0C
         sta     D_0542
         jsr     func_842B
@@ -1836,9 +1836,9 @@ func_63A9:
         bne     @L_6D5D
         sta     D_00EA
         lda     #$40
-        sta     D_00A3
+        sta     gCount_A3
         sta     D_00F5
-        sta     D_0522
+        sta     gFlags_0522
         jsr     func_81FE
 @L_6D72:
         lda     P1PF
@@ -1854,7 +1854,7 @@ func_63A9:
         sbc     #$04
         sta     D_00E4
         lda     #$15
-        sta     D_00A3
+        sta     gCount_A3
         lda     #$00
         sta     D_00A5
         sta     D_00EA
@@ -1879,21 +1879,21 @@ func_63A9:
 @L_6DB9:
         lda     D_00A5
         beq     @L_6DE2
-        lda     D_00D8
+        lda     gPointer_D8
         sta     D_0530
-        lda     D_00D9
+        lda     gPointerHi_D9
         sta     D_0531
         jsr     func_853D
         lda     D_00A5
         beq     @L_6DD5
-        lda     D_00D8
+        lda     gPointer_D8
         cmp     D_0530
         beq     @L_6DE5
 @L_6DD5:
         lda     D_0530
-        sta     D_00D8
+        sta     gPointer_D8
         lda     D_0531
-        sta     D_00D9
+        sta     gPointerHi_D9
         jsr     func_858D
 @L_6DE2:
         jsr     func_853D
@@ -1930,7 +1930,7 @@ func_63A9:
         sta     D_00E9
         bne     @L_6E7C
 @L_6E1F:
-        dec     D_00E3
+        dec     gPlayer0HorizontalPosition
         jsr     func_82F6
         lda     #$00
         sta     D_00BE
@@ -1941,7 +1941,7 @@ func_63A9:
         beq     @L_6E61
         lda     #$B4
         sec
-        sbc     D_00FA
+        sbc     gCount_FA
         cmp     D_00E4
         bcc     @L_6E5D
         lda     D_00AA
@@ -2084,10 +2084,10 @@ func_63A9:
         sta     D_00CF
         tax
         tay
-        lda     (D_00D6),y
+        lda     (gPointer_D6),y
         sta     D_00ED
 @L_6F3E:
-        lda     (D_00D4),y
+        lda     (gPointer_D4),y
         cmp     #$80
         beq     @L_6F78
         clc
@@ -2100,22 +2100,22 @@ func_63A9:
         iny
         inx
         inx
-        cpy     D_00CE
+        cpy     gCount_CE
         bne     @L_6F3E
-        lda     D_00D6
+        lda     gPointer_D6
         clc
         adc     #$01
-        sta     D_00D6
-        lda     D_00D7
+        sta     gPointer_D6
+        lda     gPointerHi_D7
         adc     #$00
-        sta     D_00D7
+        sta     gPointerHi_D7
         tya
         clc
-        adc     D_00D4
-        sta     D_00D4
+        adc     gPointer_D4
+        sta     gPointer_D4
         lda     #$00
-        adc     D_00D5
-        sta     D_00D5
+        adc     gPointerHi_D5
+        sta     gPointerHi_D5
         bne     @L_6F82
 @L_6F78:
         lda     #$00
@@ -2125,7 +2125,7 @@ func_63A9:
 @L_6F82:
         sta     HITCLR
         jmp     $FCB2
-; Sets D_00F9 to a direction bit for the frame. With D_0081 set, from the code in D_00FF (four codes, four bits, else 0).
+; Sets gFlags_F9 to a direction bit for the frame. With D_0081 set, from the code in D_00FF (four codes, four bits, else 0).
 ; Otherwise from the stick's pot shadows at $12 and $11 (PADDL1, PADDL0): each has a low and a high edge in D_0550; a reading past
 ; one gives that edge's bit (D_6FE9+4) and drags it to 8 inside the reading, up to its limit in D_6FE9; none passed keeps D_00A7.
 func_6F88:
@@ -2146,7 +2146,7 @@ func_6F88:
         beq     @L_6FA8
         ldx     #$00
 @L_6FA8:
-        stx     D_00F9
+        stx     gFlags_F9
         rts
 @L_6FAB:
         lda     D_0012
@@ -2181,5 +2181,5 @@ func_6F88:
 @L_6FE3:
         lda     D_6FE9+4,x
 @L_6FE6:
-        sta     D_00F9
+        sta     gFlags_F9
         rts

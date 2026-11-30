@@ -56,7 +56,7 @@
    "functions": [
     {
      "fuzzy_match_percent": 100.0,
-     "name": "func_6000",
+     "name": "CartridgeStart",
      "size": 134
     },
     {
@@ -382,7 +382,7 @@
     },
     {
      "fuzzy_match_percent": 100.0,
-     "name": "func_8F17",
+     "name": "KeyboardImmediateHandler",
      "size": 19
     }
    ],

@@ -2,7 +2,7 @@
 
 | Symbol | File | Unit | Scope | Status | Label |
 |---|---|---|---|---|---|
-| `func_6000` | `src/code_6000.s` | code_6000 | code_6000 | matched | platform |
+| `CartridgeStart` | `src/code_6000.s` | code_6000 | code_6000 | matched | platform |
 | `func_6086` | `src/code_6000.s` | code_6000 | code_6000 | matched | core |
 | `func_60B5` | `src/code_6000.s` | code_6000 | code_6000 | matched | platform |
 | `func_63A9` | `src/code_6000.s` | code_6000 | code_6000 | matched | platform |
@@ -57,4 +57,4 @@
 | `func_8D33` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
 | `func_8DEE` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
 | `func_8E9A` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
-| `func_8F17` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
+| `KeyboardImmediateHandler` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
