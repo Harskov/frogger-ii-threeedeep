@@ -12,7 +12,7 @@ The workflow .github/workflows/audit.yml runs it on every push and pull request.
             build/, asm/, wip/, renders/ or tests/behaviour/renders/,
             or with an original, export, object, archive or render extension (.swf .fla .xfl .pcode .o .obj .a .elf .exe .dll
             .so .iso .bin .img .png .jpg .jpeg .mp3 .wav .flv .s .S .asm .pyc .lock .zip .tar.gz, the disc dumps .gdi .cdi .chd
-            .cue .raw, the cartridge dumps and saves .gba .agb .mb .sav .srm, the media .ogg .avi .mpg, Unity's asset, debug
+            .cue .raw, the cartridge dumps and saves .gba .agb .mb .sav .srm .z64 .n64 .v64, the media .ogg .avi .mpg, Unity's asset, debug
             and package files .assets .resS .resource .unity3d .bundle .pdb .mdb .nupkg); an extension a pack names
             in config/<pack>/source-ext is its own source under src/ and include/
   magic     a tracked file whose first bytes are an SWF (FWS/CWS/ZWS), an ELF, a Unix archive, a PE/DOS executable, a PNG,
@@ -42,6 +42,8 @@ IGNORED_EXT = {".swf", ".fla", ".xfl", ".pcode", ".o", ".obj", ".a", ".elf", ".e
                ".png", ".jpg", ".jpeg", ".mp3", ".wav", ".flv", ".s", ".S", ".asm", ".pyc", ".lock", ".zip", ".gz",
                ".gmd", ".gm6", ".gmk", ".bmp", ".mid", ".midi", ".ico", ".a52", ".a26", ".car", ".rom", ".gdi", ".cdi", ".chd", ".cue",
                ".gba", ".agb", ".mb", ".sav", ".srm", ".ldb", ".lmt", ".lmu", ".lsd", ".xyz",
+               # a Nintendo 64 cartridge image in its three byte orders (remediation-171)
+               ".z64", ".n64", ".v64",
                # every pack's publish.binary_globs is held to this set by the suite (remediation-132, publication#5): the
                # Dreamcast pack's raw track dumps, the RPG Maker pack's media, the Unity pack's asset, debug and package files
                ".raw", ".ogg", ".avi", ".mpg", ".pdb", ".mdb", ".assets", ".ress", ".resource", ".unity3d", ".bundle", ".nupkg",
@@ -64,6 +66,10 @@ MAGIC = ((b"FWS", 0, "uncompressed SWF"), (b"CWS", 0, "zlib-compressed SWF"), (b
          (b"UnityFS\x00", 0, "Unity asset bundle"), (b"UnityWeb\x00", 0, "Unity web bundle"), (b"UnityRaw\x00", 0, "Unity raw bundle"),
          (b"BSJB", 0, "portable PDB or .NET metadata"), (b"FSB5", 0, "FMOD sound bank"), (b"OggS", 0, "Ogg media"),
          (b"\x00\x00\x01\xba", 0, "MPEG program stream"),
+         # a Nintendo 64 cartridge image opens with the same four bytes in one of three orders (remediation-171)
+         (b"\x80\x37\x12\x40", 0, "Nintendo 64 cartridge ROM (big-endian, .z64)"),
+         (b"\x37\x80\x40\x12", 0, "Nintendo 64 cartridge ROM (byte-swapped, .v64)"),
+         (b"\x40\x12\x37\x80", 0, "Nintendo 64 cartridge ROM (little-endian, .n64)"),
          (b"\x00" + b"\xff" * 10 + b"\x00", 0, "raw 2,352-byte disc sector (a CD or GD-ROM track dump)"))
 CEILING = 1 << 20
 REPORT_CEILING = 16 << 20
