@@ -4,7 +4,10 @@ Frogger II: Threeedeep! is a 16 KB Atari 5200 cartridge on the two-chip board: t
 again at $4000 and $A000, and the source assembles the window $6000-$9FFF (`config/target.json`). The code is 56
 functions in three units (`src/code_6000.s`, `src/code_8018.s`, `src/code_8D33.s`; `docs/CODE-MAP.md`) among five data
 blocks, the last the 3-byte header (`assets/MANIFEST.json`). What follows is read from the matched source; each
-function's purpose line is in `docs/functions.tsv`. The game keeps no names, so RAM locations keep their systematic names
+function's purpose line is in `docs/functions.tsv`. The image keeps no names: a function or a RAM location carries one
+only where a checked fact gives it (the start vector and the keypad vector for `CartridgeStart` and
+`KeyboardImmediateHandler`; for RAM a register the value goes to, an indirect access, a loop bound or a mask test,
+[glossary](GLOSSARY.md)), `docs/NAMES.md` lists each name with its fact, and the rest keep their systematic names
 (`include/ram.inc`). Its status rows carry words of its own (BERTHS, LEVEL, TIME and BONUS among them), and the pages
 use them for what they label ([glossary](GLOSSARY.md)); a reading the code does not settle is marked as a guess.
 
@@ -81,8 +84,9 @@ Nearly all the work happens in the deferred vertical-blank handler `func_63A9` (
   zero it sets `D_00E9`;
 - the keypad commands and the sound sequencer (below), and the exit through the BIOS at $FCB2.
 
-`D_00E9` is set in three kinds of place: where the player's x position `gPlayer0HorizontalPosition` leaves its range (about $29-$C7: carried
-by a row, drifting on screen 1, moving on screen 2); at `@L_6E19`, which each screen's tests of the collision registers
+`D_00E9` is set in three kinds of place: where the player's x position `gPlayer0HorizontalPosition` leaves its range
+(about $29-$C7: carried by a row, drifting on screen 1, moving on screen 2); at `@L_6E19`, which each screen's tests of
+the collision registers
 reach (P0PL, P1PL, P0PF, P1PF and P2PL: what the figure may touch differs by screen and row); and when the clock passes
 zero. `func_8123` then plays a three-frame figure, takes one from the tries in reserve `D_009C` (the count `func_80FB`
 draws) and either rebuilds screen 1 or, below zero, ends the game with "GAME OVER" on the status rows. A game starts
@@ -91,9 +95,9 @@ with `D_009C` at 4, and `func_63A9` adds one, up to 6, at `@L_6BF2`.
 ## Game and demo
 
 `D_0080` is set during a game. With it clear the handler counts `D_00F8` and, every 256 frames while no tune plays,
-moves to the next screen with `D_00A0` at 5 (`func_8835`): an unattended demo cycling the three screens. The keypad handler
-`KeyboardImmediateHandler` keeps the key code's low five bits in `D_00FF` (at most one key every two frames, through `D_00FE`); the
-vertical blank reads it:
+moves to the next screen with `D_00A0` at 5 (`func_8835`): an unattended demo cycling the three screens. The keypad
+handler `KeyboardImmediateHandler` keeps the key code's low five bits in `D_00FF` (at most one key every two frames,
+through `D_00FE`); the vertical blank reads it:
 
 | Code | What the handler does |
 |---|---|

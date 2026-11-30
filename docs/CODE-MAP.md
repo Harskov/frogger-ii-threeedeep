@@ -54,7 +54,7 @@
 | `func_87D8` | `src/code_8018.s` | code_8018 | code_8018 | matched | core |
 | `func_8835` | `src/code_8018.s` | code_8018 | code_8018 | matched | core |
 | `func_8844` | `src/code_8018.s` | code_8018 | code_8018 | matched | core |
+| `KeyboardImmediateHandler` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
 | `func_8D33` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
 | `func_8DEE` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
 | `func_8E9A` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |
-| `KeyboardImmediateHandler` | `src/code_8D33.s` | code_8D33 | code_8D33 | matched | platform |

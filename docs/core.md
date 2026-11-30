@@ -2,8 +2,9 @@
 
 The game's own logic: the functions that touch no audio or display register. Most are called from the vertical-blank
 handler `func_63A9` or the screen builder `func_60B5` ([architecture](ARCHITECTURE.md)); each one's purpose line is in
-`docs/functions.tsv`. The game keeps no names: what a RAM location is for is read from its use and, where the code
-does not settle it, marked as a guess.
+`docs/functions.tsv`. The image keeps no names: a RAM location named here carries a checked fact (`docs/NAMES.md`;
+the name forms are in the [glossary](GLOSSARY.md)), and what the others are for is read from their use and, where the
+code does not settle it, marked as a guess.
 
 ## Functions
 
@@ -21,9 +22,10 @@ screen is built.
 map at $2000 and each scrolls through a 48-byte window: `func_80A5` and `func_80D2` step one line's scan address in the
 display list at `D_1E00` up or down by one byte within its window, the coarse step of a row's scroll. A line shows 48
 bytes from its scan address, so what scrolls is stored twice, $30 apart, in the line's $60 bytes. `func_82E2` gives the
-player's row `D_00A2` from its y `D_00E4`; `func_82C0` points `gPointer_92` at that row's line and returns the column for the
-x `gPlayer0HorizontalPosition`; `func_82BA` returns the character there. `func_853D` snaps `gPlayer0HorizontalPosition` to the nearest column holding code $27
-on the player's row; `func_858D` clears that place on both of the row's lines, counts `D_053A`, adds 25 to the bonus
+player's row `D_00A2` from its y `D_00E4`; `func_82C0` points `gPointer_92` at that row's line and returns the column
+for the x `gPlayer0HorizontalPosition`; `func_82BA` returns the character there. `func_853D` snaps
+`gPlayer0HorizontalPosition` to the nearest column holding code $27 on the player's row; `func_858D` clears that place
+on both of the row's lines, counts `D_053A`, adds 25 to the bonus
 `D_00EB`/`D_00EC` and starts a sound. When the count reaches the level's figure at `D_8F2A`+$1D0 (18 while `D_00A0` is 0
 to 2, 21 from 3) it adds 1500 more and writes SUPER before the word BONUS.
 
@@ -43,8 +45,8 @@ by `func_82F6` (platform). That it is the player's figure follows from its movin
 length at $8D23; `func_85F8`, `func_860D` and `func_8622` copy it to the player 2, player 3 and missile pages (or erase
 it when A's top bit is set). Built on them: `func_842B` (the object at slot $90, shapes $0B-$0F, flashing with sound
 $0B while `D_00F5` is set) with `func_83F8`, which moves `D_00CA` back and forth by bit 7 of `gFlags_0522`; `func_845A`
-and `func_847F` (screen 1: a random `D_052A`, a lane `gPlayer2HorizontalPosition_052C` of $68, $80 or $98, and the 15-byte shapes of entry
-`D_0523`); `func_8637` (shape 2 moved to one of eight random slots); `func_86A9`, `func_86B7` (with its return
+and `func_847F` (screen 1: a random `D_052A`, player 2's x `gPlayer2HorizontalPosition_052C` at $68, $80 or $98,
+which `func_8E9A` writes to HPOSP2, and the 15-byte shapes of entry `D_0523`); `func_8637` (shape 2 moved to one of eight random slots); `func_86A9`, `func_86B7` (with its return
 `func_86B6`) and `func_86EA` (the step, the two-frame animation and the erasing of the two entries `func_866E` starts);
 `func_875A` (the last 16 less `D_0537` entries of three tables from slot $62); `func_86FC` (clears two bytes on two
 display lines, and in each line's second copy, from the pointer `gPointer_E0`).

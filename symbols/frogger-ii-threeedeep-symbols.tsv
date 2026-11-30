@@ -4,7 +4,7 @@ func_6086	code_6000	function	matched	core	called from func_63A9; it touches no a
 func_60B5	code_6000	function	matched	platform	it stores to the display register HPOSP0 at $60BF
 func_63A9	code_6000	function	matched	platform	its address is stored to the interrupt vector VVBLKD
 func_6F88	code_6000	function	matched	core	called from func_63A9; it touches no audio or display register
-func_8018	code_8018	function	matched	core	called from func_6000, func_60B5; it touches no audio or display register
+func_8018	code_8018	function	matched	core	called from CartridgeStart, func_60B5; it touches no audio or display register
 func_8068	code_8018	function	matched	core	called from func_8018; it touches no audio or display register
 func_808A	code_8018	function	matched	core	called from func_8844; it touches no audio or display register
 func_80A5	code_8018	function	matched	core	called from func_63A9; it touches no audio or display register
