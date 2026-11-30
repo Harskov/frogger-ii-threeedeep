@@ -36,5 +36,7 @@ uncertain, at most three lines per function; they never narrate the code. One de
 
 ## Pull requests
 
-Small, one subsystem or a handful of functions each; the subject says what changed. The audit workflow refuses any
-game-derived file. AI-assisted source is welcome when it meets the criterion and the lint; say so in the pull request.
+Keep a pull request small: one subsystem or a handful of functions. Its title names the result a reviewer can see
+("Match `func_00123456` and its two callers"), not the activity ("Camera work"). In a comment and in the description,
+name the function or the variable that acts and say what it does in literal words ("reads", "adds", "calls"). The audit
+workflow refuses any game-derived file. AI-assisted source is welcome when it meets the criterion and the lint; say so in the pull request.

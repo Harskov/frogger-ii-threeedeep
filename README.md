@@ -54,8 +54,9 @@ for the operator's model, `Assisted-by: <model> (batch)` for the batch lane). A 
 or a global — is written only after a script has checked each fact it cites against the code (a string, an SDK prototype, a
 library symbol, a checked caller, what the matched code does with a member) and every word of the name against those facts;
 otherwise the systematic placeholder stays. [docs/NAMES.md](docs/NAMES.md) lists every name with its evidence, so each one can
-be checked again. A function marked `// !FAKE:` matches
-through an implausible form and is listed as readability debt in [ROADMAP.md](ROADMAP.md).
+be checked again. Where the only source that matches is one a programmer would not have written, the function carries a
+`// !FAKE:` comment that says what is forced and why, and [ROADMAP.md](ROADMAP.md) counts these functions under
+"Readability debt".
 
 ## Platform: Atari 5200
 
