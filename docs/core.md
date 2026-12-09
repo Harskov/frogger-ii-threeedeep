@@ -71,8 +71,8 @@ $1F28 below them. `func_87D8` fills them from tables in `D_8F2A`. In a game (`D_
 LEVEL and TIME: `func_865F` writes before BERTHS the digit of the level's quota less the berths filled `D_009B`, the
 level's digit follows LEVEL, and `func_63A9` draws the clock's bar after TIME. The lower row holds the score, the tries
 and the bonus: `func_8226` adds `D_00BA`/`D_00BB` in decimal to the six-digit score at `D_009D`-`D_009F` and runs into
-`func_824C`, which writes its digit codes to `D_1F2E` (the rows give this figure no label; it takes 15 for a row reached
-higher than before, 1000 for a berth, and the bonus and the clock at the tally); `func_80FB` draws the tries in reserve
+`func_824C`, which writes its digit codes to `D_1F2E` (the rows give this figure no label; it takes 15 for a hop up that
+starts above the line in `D_00A6`, which `func_81B1` sets when a screen is built and each paid hop moves up one row, 1000 for a berth, and the bonus and the clock at the tally); `func_80FB` draws the tries in reserve
 `D_009C` at `D_1F38`, one code 3 each, two bytes apart; `func_8288` writes the four digits of `D_00EB`/`D_00EC` to
 `D_1F4A`, after the word BONUS at `D_1F44`. Outside a game the upper row holds the demo's lines: KEY with JOYSTICK or
 KEYPAD, and KEY with LEVEL and the starting level's digit.
