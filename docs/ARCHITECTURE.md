@@ -45,7 +45,7 @@ because every change of screen reaches it by `jmp`, several of them from inside 
 ## Screen changes
 
 A game starts on screen 1 (`func_6086`). Every change of screen is a `jmp` to `func_60B5` with a new `D_00A1`; the
-source has six, beside the fall from `func_6086` into it:
+source has six of them, and `func_6086` also runs on into `func_60B5` when a game starts:
 
 | From | To | When | Where |
 |---|---|---|---|
@@ -86,11 +86,11 @@ Nearly all the work happens in the deferred vertical-blank handler `func_63A9` (
 
 `D_00E9` is set in three kinds of place: where the player's x position `gPlayer0HorizontalPosition` leaves its range
 (about $29-$C7: carried by a row, drifting on screen 1, moving on screen 2); at `@L_6E19`, which each screen's tests of
-the collision registers
-reach (P0PL, P1PL, P0PF, P1PF and P2PL: what the figure may touch differs by screen and row); and when the clock passes
-zero. `func_8123` then plays a three-frame figure, takes one from the tries in reserve `D_009C` (the count `func_80FB`
-draws) and either rebuilds screen 1 or, below zero, ends the game with "GAME OVER" on the status rows. A game starts
-with `D_009C` at 4, and `func_63A9` adds one, up to 6, at `@L_6BF2`.
+the collision registers reach (P0PL, P1PL, P0PF, P1PF and P2PL: what the figure may touch differs by screen and row);
+and when the clock passes zero. In a game, `func_8123` then draws three frames of the player's figure one after the
+other, takes one from the tries in reserve `D_009C` (the count `func_80FB` draws) and either rebuilds screen 1 or, below
+zero, ends the game with "GAME OVER" on the status rows. A game starts with `D_009C` at 4, and `func_63A9` adds one, up
+to 6, at `@L_6BF2`.
 
 ## Game and demo
 
@@ -107,8 +107,8 @@ through `D_00FE`); the vertical blank reads it:
 
 Codes $07 and $03 also clear `D_0080`, so during a game they end it. The demo's status rows state both choices
 (`func_87D8`): KEY, character $04 and JOYSTICK or KEYPAD by `D_0081`; KEY, character $35, LEVEL and the digit `D_0082`
-plus one. Which keys give these codes is the console's matter, and the shapes of characters $04 and $35 are the BIOS's
-(`FORMATS.md`), so the cartridge alone does not name the keys.
+plus one. The cartridge does not say which keys give these codes, and the shapes of characters $04 and $35 are the BIOS's
+(`FORMATS.md`).
 
 ## Input
 

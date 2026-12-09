@@ -9,9 +9,10 @@ code does not settle it, marked as a guess.
 ## Functions
 
 **Game flow.** `func_6086` sets up a new game and runs into `func_60B5`; the vertical blank enters it when key code
-$09 or $19 sets `D_0080`. `func_8123`, called by the idle loop of `func_60B5` when `D_00E9` is set, plays a three-frame
-figure (pausing with the busy-wait `func_81A8`), takes one from the tries in reserve `D_009C` and either rebuilds screen
-1 or ends the game. `func_8835` wraps the screen number `D_00A1` at 3 for the demo and rebuilds. The changes of screen
+$09 or $19 sets `D_0080`. `func_8123`, called by the idle loop of `func_60B5` when `D_00E9` is set, returns at once in
+the demo. In a game it starts sound $0C, draws three frames of the two-player figure one after the other (`func_81A8`, a
+busy-wait, holds each on the screen), takes one from the tries in reserve `D_009C` and either rebuilds screen 1 or ends
+the game. `func_8835` wraps the screen number `D_00A1` at 3 for the demo and rebuilds. The changes of screen
 are tabled on the [architecture](ARCHITECTURE.md#screen-changes) page.
 
 **Block copies.** `func_8018` runs the block-copy list for entry `D_00A1` from the three word tables at `D_8000`,
@@ -25,15 +26,16 @@ bytes from its scan address, so what scrolls is stored twice, $30 apart, in the 
 player's row `D_00A2` from its y `D_00E4`; `func_82C0` points `gPointer_92` at that row's line and returns the column
 for the x `gPlayer0HorizontalPosition`; `func_82BA` returns the character there. `func_853D` snaps
 `gPlayer0HorizontalPosition` to the nearest column holding code $27 on the player's row; `func_858D` clears that place
-on both of the row's lines, counts `D_053A`, adds 25 to the bonus
-`D_00EB`/`D_00EC` and starts a sound. When the count reaches the level's figure at `D_8F2A`+$1D0 (18 while `D_00A0` is 0
+on both of the row's lines, adds one to `D_053A` and 25 to the bonus `D_00EB`/`D_00EC`, and starts a sound. When the count reaches the level's figure at `D_8F2A`+$1D0 (18 while `D_00A0` is 0
 to 2, 21 from 3) it adds 1500 more and writes SUPER before the word BONUS.
 
 **Berths.** `func_8302` tests the character under the player on row 0: a code $09-$1D inside one of the screen's
 three position ranges is a free berth, and it fills it (a bit in `D_0098`, one more in `D_009B`, 1000 on the score) and
 draws its block through `func_83A8`: codes $1E-$20 on the row's upper line and $21-$23 on the lower, each written
-twice, $30 apart. Elsewhere it answers by screen or restarts at screen 0. Each screen has three berths, nine in all;
-a level asks for 5 to 9 of them (`D_8F2A`+$105E).
+twice, $30 apart. When `D_00A5` is set it also calls `func_858D`. When the character is not a free berth, the result
+depends on the screen: on screen 0 `func_8302` returns 1 and on screen 2 it returns 3; on screen 1 it returns 0 over a
+blank character (code 0), and over any other it sets `D_00A1` to 0 and jumps to `func_60B5`, which builds screen 0. Each
+screen has three berths, nine in all; a level asks for 5 to 9 of them (`D_8F2A`+$105E).
 
 **The two-player figure.** Players 0 and 1 together draw a 22-row figure, its right half the mirrored copy
 `CartridgeStart` makes at $3100. `func_81B1` places it for the screen from tables in `D_8F2A`; `func_81EB` draws it at row
@@ -43,13 +45,26 @@ by `func_82F6` (platform). That it is the player's figure follows from its movin
 
 **Objects on players 2 and 3 and the missiles.** `func_85E0` looks up shape A in the word table at $8D03 and its
 length at $8D23; `func_85F8`, `func_860D` and `func_8622` copy it to the player 2, player 3 and missile pages (or erase
-it when A's top bit is set). Built on them: `func_842B` (the object at slot $90, shapes $0B-$0F, flashing with sound
-$0B while `D_00F5` is set) with `func_83F8`, which moves `D_00CA` back and forth by bit 7 of `gFlags_0522`; `func_845A`
-and `func_847F` (screen 1: a random `D_052A`, player 2's x `gPlayer2HorizontalPosition_052C` at $68, $80 or $98,
-which `func_8E9A` writes to HPOSP2, and the 15-byte shapes of entry `D_0523`); `func_8637` (shape 2 moved to one of eight random slots); `func_86A9`, `func_86B7` (with its return
-`func_86B6`) and `func_86EA` (the step, the two-frame animation and the erasing of the two entries `func_866E` starts);
-`func_875A` (the last 16 less `D_0537` entries of three tables from slot $62); `func_86FC` (clears two bytes on two
-display lines, and in each line's second copy, from the pointer `gPointer_E0`).
+it when A's top bit is set). These functions draw through them:
+
+- `func_842B` draws the object at slot $90 from shapes $0B to $0F. While `D_00F5` is set, its player 3 shape alternates
+  between $0D and $0F every four ticks, and each $0F comes with a call for sound $0B.
+- `func_8637` erases shape 2 and draws it again at slot $3E, $AE or $BE, picked at random from a table of eight.
+- `func_86B7` switches one of the two entries that `func_866E` (platform) starts between shapes 0 and 1 each time the
+  entry's timer runs out (`func_86B6` is its early return); `func_86EA` erases an entry's shape.
+
+These do not use the shape table:
+
+- `func_83F8` moves the x position `D_00CA` by one: up while bit 7 of `gFlags_0522` is set, from $CF on to $09, and down
+  while it is clear, from $21 on to $E8.
+- `func_845A` (screen 1) picks `D_052A` and player 2's x `gPlayer2HorizontalPosition_052C` ($68, $80 or $98) from one
+  RANDOM read; `func_8E9A` writes that x to HPOSP2.
+- `func_847F` (screen 1) copies the two 15-byte shapes of entry `D_0523` to the player 3 and missile pages.
+- `func_875A` copies 16 less `D_0537` bytes of each of three tables to the player 2, 3 and missile pages, from slot $62
+  down.
+- `func_86A9` gives an entry a random step of 0 to -3.
+- `func_86FC` clears two bytes of the map at the pointer `gPointer_E0`, on two display lines and in each line's second
+  copy.
 
 **Counters and the status rows.** The display list loads two status rows, at $1F00 above the playfield's lines and at
 $1F28 below them. `func_87D8` fills them from tables in `D_8F2A`. In a game (`D_0080` set) the upper row reads BERTHS,
@@ -72,8 +87,8 @@ from their use only.
 
 ## Evidence
 
-- The label: each of these functions touches no audio or display register (`a52.py names labels`; the evidence column
-  of `docs/functions.tsv`).
+- The label: each of these functions touches no audio or display register (the operands in `src/code_6000.s`
+  and `src/code_8018.s`; the evidence column of `docs/functions.tsv` names the callers).
 - The calls: `func_8123` from `func_60B5`'s idle loop at `@L_6398`; `func_8835` and `func_6086` from `func_63A9`'s
   keypad and demo code (`src/code_6000.s`).
 - The text: `func_8123` copies the nine bytes at `D_8F2A`+$10C7 ($21 $1B $27 $1F $00 $29 $30 $1F $2C, "GAME OVER" in
