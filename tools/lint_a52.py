@@ -11,7 +11,8 @@ directive, which prints while assembling and is no part of the original), incbin
 anything but a header under include/: the original's bytes are no source), fake-body-unexplained (a `!FAKE` note without what
 the author would have written), placeholder-left (TODO, FIXME, XXX or ??? in a note). Advisories: fake-body,
 numeric-address (an absolute operand written as a four-digit number: a register mirror, the BIOS, or an address still to
-name), bytes-in-code (four or more
+name), bios-shadow-name (an operand that writes one of the BIOS's zero-page locations, $00 to $18, by the include's shadow name:
+a game may take that page for its own, so the source writes `D_0008`, not `PCOLR0`, in every function), bytes-in-code (four or more
 `.byte` lines in a row inside a function: code the trace did not reach, or a table to name), long-function (more than 200
 instructions). Without FILES: every src/**/*.s under the repository (or the current folder). Exit 0 no error, 1 an error,
 2 usage. The same file is the public tree's tools/lint_a52.py (it needs a52asm.py beside it, nothing else).
@@ -43,6 +44,9 @@ DIRECTIVES = {".setcpu", ".org", ".byte", ".byt", ".word", ".addr", ".dbyt", ".l
 TRACE = {".out", ".warning", ".error"}
 # a number standing for an address, bare or as an immediate's byte (`#>$2660`); a label plus an offset is a name (`D_8F2A+$1068`)
 NUMERIC = re.compile(r"(?<![\w+\-])\$[0-9A-Fa-f]{4}\b(?!\s*[+\-]\s*[A-Za-z_])")
+
+# the include's names of the zero page the BIOS uses (knowledge/registers.json, `bios_ram`)
+BIOS_SHADOW = re.compile(r"\b(?:POKMSK|RTCLOK|CRITIC|ATRACT|SDLST[LH]|SDMCTL|PCOLR[0-3]|COLOR[0-4]|PADDL[0-7])\b")
 
 
 def finding(path, line, rule, level, text):
@@ -130,6 +134,8 @@ def lint_text(path, text):
         ins_count += 1
         if op not in asm.BRANCHES and NUMERIC.search(rest):
             out.append(finding(path, i, "numeric-address", "advisory", raw))
+        if BIOS_SHADOW.search(rest or ""):
+            out.append(finding(path, i, "bios-shadow-name", "advisory", raw))
     if fn and ins_count > 200:
         out.append(finding(path, len(text.splitlines()), "long-function", "advisory", f"{fn}: {ins_count} instructions"))
     return out
